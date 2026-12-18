@@ -44,3 +44,31 @@ stage; kept for the design work and the proof-of-play idea.
 
 - Author: https://robertpelloni.com
 - Related: bob's game (robertpelloni/bobsgameonline)
+
+---
+
+## Build instructions — added Dec 18, 2026 (documentation only; no build run)
+## Build instructions (added Dec 18, 2026 — documentation only; no build run)
+
+bobcoin is a multi-component workspace; each component builds with its own
+toolchain and there is no single top-level build.
+
+- **Go components** (`go-lattice/`, `go-game-server/`, `go-casino/`,
+  `go-fhe/`, `go-supertorrent/`): `go build ./...` and `go test ./...` in
+  each module directory.
+- **Rust components** (`rust-lattice/`): `cargo build --release` and
+  `cargo test`.
+- **Node/frontend** (`frontend/`, `packages/`, root `package.json`):
+  `npm install` then the scripts in `package.json`; the end-to-end suites
+  are the root `test_e2e*.cjs` files (`node test_e2e.cjs`, governance and
+  stress variants alongside).
+- **Entry points:** `start.sh` (Linux/macOS) / `start.ps1` + `start.bat`
+  (Windows) bring the stack up; `stop.ps1` tears it down; `.env.example`
+  is the configuration template — copy to `.env` and fill locally, never
+  commit a filled one.
+- **Verification first:** `verify_frontend.py` plus the e2e suites above;
+  `BUILD_RESULTS.md` and `DEPLOY.md` record the project's own build/deploy
+  history and are the first read before changing any build wiring.
+- The zk pipeline is defined in `.github/workflows/zk-pipeline.yml`
+  (`install_sp1.sh` is its toolchain installer) — reproduce CI locally
+  before pushing changes that touch it.
