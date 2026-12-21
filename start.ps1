@@ -83,7 +83,7 @@ if (Test-Path $npc) {
 
 # Reconcile: cmd/conhost wrappers make the spawned PID unreliable, so record
 # the processes actually listening on the known ports (and the NPC by cmdline).
-$portMap = @{ 'go-lattice' = 4001; 'go-game-server' = 3001; 'go-supertorrent' = 8000; 'frontend' = 4173 }
+$portMap = @{ 'go-lattice' = 4001; 'go-game-server' = 3001; 'go-supertorrent' = 8081; 'frontend' = 4173 }
 foreach ($name in $portMap.Keys) {
     for ($i = 0; $i -lt 20; $i++) {
         $owner = (Get-NetTCPConnection -LocalPort $portMap[$name] -State Listen -ErrorAction SilentlyContinue | Select-Object -First 1).OwningProcess
@@ -107,5 +107,5 @@ if ($WithSp1Daemon) {
 }
 
 $pids | ConvertTo-Json | Set-Content -Path (Join-Path $Root '.services.pids') -Encoding UTF8
-Write-Host '[start] Dashboard: http://localhost:4173  Lattice:4001  Game:3001  Supertorrent:8000'
+Write-Host '[start] Dashboard: http://localhost:4173  Lattice:4001  Game:3001  Supertorrent:8081'
 Write-Host '[start] Stop with .\stop.ps1 or the system-tray Quit action.'

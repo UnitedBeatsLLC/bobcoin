@@ -74,10 +74,11 @@ type CasinoBot struct {
 }
 
 func main() {
+	loadDotEnv()
 	cfg := Config{
 		LatticeURL:    envOrDefault("LATTICE_URL", "http://localhost:4001"),
 		GameServerURL: envOrDefault("GAME_SERVER_URL", "http://localhost:3001"),
-		SupernodeURL:  envOrDefault("SUPERNODE_URL", "http://localhost:8000"),
+		SupernodeURL:  envOrDefault("SUPERNODE_URL", "http://localhost:8081"),
 		WalletFile:    envOrDefault("CASINO_WALLET_FILE", filepath.Join("go-casino", "casino_wallet.json")),
 	}
 

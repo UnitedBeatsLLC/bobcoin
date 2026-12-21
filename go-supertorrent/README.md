@@ -24,9 +24,9 @@ That exact transport stack is not yet mirrored here.
 This Go port therefore focuses first on the supernode control plane, persistence, SPoRA service surface, compatibility proxy shell, and lattice integration, while leaving full torrent-engine parity as a later step.
 
 ## Default Port
-- `8000` by default via `SUPERNODE_PORT`
+- `8081` by default via `SUPERNODE_PORT` (`main.go:149`; root `.env` `SUPERNODE_PORT` wins when `loadDotEnv()` applies it)
 
-This aligns the Go supertorrent shell with the frontend's Go-first supernode defaults.
+This aligns the Go supertorrent shell with the frontend's Go-first supernode defaults (`VITE_SUPERNODE_URL`, `storageWasm.js`, and `go-game-server` all default to `:8081`).
 
 ## Build
 ```bash

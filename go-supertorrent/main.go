@@ -145,6 +145,7 @@ var coreArcadeAnchors = []struct {
 }
 
 func main() {
+	loadDotEnv()
 	cfg := Config{
 		Port:          envOrDefault("SUPERNODE_PORT", "8081"),
 		LatticeURL:    envOrDefault("LATTICE_URL", "http://localhost:4001"),

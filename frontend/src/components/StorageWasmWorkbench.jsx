@@ -716,7 +716,7 @@ export function StorageWasmWorkbench() {
                         type="text"
                         value={manifestRef}
                         onChange={(e) => setManifestRef(e.target.value)}
-                        placeholder="bobtorrent://manifest/<id> or http://localhost:8000/manifests/<id>"
+                        placeholder="bobtorrent://manifest/<id> or http://localhost:8081/manifests/<id>"
                         className="cyber-input"
                         style={{ flex: 1, minWidth: '320px' }}
                     />

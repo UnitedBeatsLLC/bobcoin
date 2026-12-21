@@ -8,19 +8,25 @@ The Bobcoin repository is structured as a Monorepo containing several distinct, 
 
 ```text
 bobcoin/
-├── frontend/           # React/Vite UI Application (Port 5173)
-├── game-server/        # Legacy Node signaling/oracle helper service (Host Port 3001)
-├── supertorrent/       # Node.js WebTorrent Storage Node & Solana Bridge (Host Port 8081)
-├── proof-of-play/      # Rust SP1 Zero-Knowledge Service
-└── research/           # External ecosystem reference repositories
+├── frontend/           # React/Vite UI Application (Vite preview Port 4173)
+├── go-lattice/         # Go sovereign Block Lattice consensus engine (Port 4001)
+├── go-game-server/     # Canonical Go game oracle + mint/burn/FHE-bridge orchestration (Port 3001)
+├── go-supertorrent/    # Canonical Go supernode: seeding, storage market, signaling (Port 8081)
+├── go-casino/          # Go casino daemon (Port 8001 /status)
+├── go-fhe/             # Native-Go FHE blind-scoring engine + blind-oracle service (Port 4010)
+├── proof-of-play/      # Rust SP1 Zero-Knowledge Service (WSL: verifier 9823, prover sidecar 9824)
+├── bobcoin-consensus/  # Legacy JavaScript ledger (1:1 parity reference; Go is canonical)
+└── research/           # External ecosystem reference repositories (reference-staging only)
     ├── forest/         # Filecoin Rust implementation
     └── solana/         # Solana Labs core monorepo
 ```
 
+Live port bindings are the single source of truth in `DEPLOY.md` (frontend `4173`, lattice `4001`, game-server `3001`, supernode `8081`, casino `8001`, FHE oracle `4010`, SP1 verifier `9823`, SP1 prover sidecar `9824`). The Go services (`go-game-server`, `go-supertorrent`) are the official canonical microservices; the Node.js equivalents are marked for deprecation.
+
 ## Tracked Submodules (Research)
 
-The `research/` directory contains cloned forks of external projects relevant to the Bobcoin architecture. 
-*Note: Currently, these are not strictly bound by `.gitmodules` and exist as nested repositories.*
+The `research/` directory contains pinned references to external projects relevant to the Bobcoin architecture.
+*Note: these ARE bound by `.gitmodules` (`research/forest`, `research/solana`) as reference-staging only — pinned references, README, and builder prompt; no build cycles until Robert lifts the hold.*
 
 | Submodule | Path | Upstream | Purpose |
 | :--- | :--- | :--- | :--- |
@@ -31,7 +37,10 @@ The `research/` directory contains cloned forks of external projects relevant to
 
 | Module | Version | Tech Stack | Status |
 | :--- | :--- | :--- | :--- |
-| **Bobcoin UI** | `2.3.0` | React, Vite, CSS | Active / Simulated |
-| **Game Server** | `2.2.0` | Node.js, SQLite | Missing Entrypoint |
-| **Supernode** | `2.2.0` | Node.js, WebTorrent| Functional |
-| **ZK Service** | `2.1.0` | Rust, SP1 | Execution Only |
+| **Bobcoin UI** | `8.118.122` | React, Vite, CSS | Active |
+| **Go Lattice** | `8.118.122` | Go, SQLite | Active / Canonical consensus |
+| **Go Game Server** | `8.118.122` | Go, SQLite | Active / Canonical oracle |
+| **Go Supernode** | `8.118.122` | Go, WebTorrent bridge | Active / Canonical seeder |
+| **Go Casino** | `8.118.122` | Go | Active daemon |
+| **Go FHE** | `8.118.122` | Go, lattigo BGV | Active blind-scoring oracle |
+| **ZK Service** | `8.118.122` | Rust, SP1 | Execution + WSL verify/prove path |
