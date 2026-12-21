@@ -1,3 +1,7 @@
+/* White-label note: accent chrome consumes the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. */
 .vault-container {
     padding: 2rem;
     max-width: 1200px;
@@ -45,7 +49,7 @@
 }
 
 .vault-loading {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
 }
 
 .vault-section {
@@ -57,7 +61,7 @@
 }
 
 .vault-section h2 {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     font-size: 1.05rem;
     letter-spacing: 2px;
     margin: 0 0 0.75rem;
@@ -106,7 +110,7 @@
 }
 
 .vault-checkbox-row input {
-    accent-color: #0ff;
+    accent-color: var(--primary-color, #0ff);
 }
 
 .vault-presets-row {
@@ -282,7 +286,7 @@
 }
 
 .vault-toggle-label.active {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
 }
 
 .toggle-btn {
@@ -294,8 +298,8 @@
 }
 
 .toggle-btn.active {
-    border-color: #0ff;
-    color: #0ff;
+    border-color: var(--primary-color, #0ff);
+    color: var(--primary-color, #0ff);
 }
 
 .fee {
@@ -315,7 +319,7 @@
 }
 
 .drop-zone:hover {
-    border-color: #0ff;
+    border-color: var(--primary-color, #0ff);
     background: rgba(0, 255, 255, 0.05);
 }
 
@@ -367,7 +371,7 @@
 }
 
 .anchor-card:hover {
-    border-color: #0ff;
+    border-color: var(--primary-color, #0ff);
 }
 
 .anchor-card.owned {
@@ -385,7 +389,7 @@
     font-size: 0.95rem;
     min-width: 72px;
     text-align: center;
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     letter-spacing: 1px;
 }
 
@@ -466,7 +470,7 @@
 }
 
 .publisher-link {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     font-size: 0.72rem;
     text-decoration: none;
     word-break: break-all;
@@ -511,7 +515,7 @@
 }
 
 .publisher-proof-card:hover {
-    border-color: #0ff;
+    border-color: var(--primary-color, #0ff);
     background: rgba(0, 255, 255, 0.07);
 }
 
@@ -540,8 +544,8 @@
 
 .verify-action-btn {
     background: transparent;
-    border: 1px solid #0ff;
-    color: #0ff;
+    border: 1px solid var(--primary-color, #0ff);
+    color: var(--primary-color, #0ff);
     font-size: 0.62rem;
     padding: 0.25rem 0.5rem;
     cursor: pointer;
@@ -597,8 +601,8 @@
 }
 
 .vault-badge.neutral {
-    border-color: #0ff;
-    color: #0ff;
+    border-color: var(--primary-color, #0ff);
+    color: var(--primary-color, #0ff);
     background: rgba(0, 255, 255, 0.05);
 }
 
@@ -640,8 +644,8 @@
 
 .vault-badge.trend-stable,
 .vault-badge.trend-quiet {
-    border-color: #0ff;
-    color: #0ff;
+    border-color: var(--primary-color, #0ff);
+    color: var(--primary-color, #0ff);
     background: rgba(0, 255, 255, 0.05);
 }
 
@@ -664,8 +668,8 @@
 }
 
 .vault-badge.tier-emerging {
-    border-color: #0ff;
-    color: #0ff;
+    border-color: var(--primary-color, #0ff);
+    color: var(--primary-color, #0ff);
     background: rgba(0, 255, 255, 0.05);
 }
 

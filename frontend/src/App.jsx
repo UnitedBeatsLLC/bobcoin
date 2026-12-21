@@ -24,7 +24,7 @@ const Manual = lazy(() => import('./pages/Manual').then(module => ({ default: mo
 
 function RouteFallback() {
   return (
-    <div style={{ padding: '2rem', textAlign: 'center', color: '#0ff', letterSpacing: '2px' }}>
+    <div style={{ padding: '2rem', textAlign: 'center', color: 'var(--primary-color, #0ff)', letterSpacing: '2px' }}>
       LOADING SOVEREIGN MODULE...
     </div>
   );

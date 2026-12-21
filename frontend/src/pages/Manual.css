@@ -1,3 +1,9 @@
+/* White-label note: accent chrome consumes the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. Success green (#0f0),
+   highlight magenta (#ff00ff) and translucent rgba() glows are semantic and
+   intentionally untouched. */
 .manual-container {
     display: flex;
     height: calc(100vh - 120px); /* Fill remaining space */
@@ -44,8 +50,8 @@
 }
 
 .sidebar-btn.active {
-    color: #0ff;
-    border-left-color: #0ff;
+    color: var(--primary-color, #0ff);
+    border-left-color: var(--primary-color, #0ff);
     background: rgba(0, 255, 255, 0.1);
 }
 
@@ -63,7 +69,7 @@
 }
 
 .manual-content h2 {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     border-bottom: 2px solid #333;
     padding-bottom: 0.5rem;
     margin-top: 0;

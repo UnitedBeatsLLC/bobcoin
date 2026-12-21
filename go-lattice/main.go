@@ -159,6 +159,18 @@ func handleStatus(w http.ResponseWriter, r *http.Request) {
 	}
 	lattice.mu.RLock()
 	defer lattice.mu.RUnlock()
+	// IDEAS #12 slice 4 (additive-only): build the checkpoint snapshot once
+	// from the already-locked digests (same fields as Checkpoint(), no extra
+	// lock — Checkpoint() takes its own lock, so it must not be called under
+	// RLock here). Reused for the snapshot field and the single-node
+	// self-compare below; no gossip, wire, or peer behavior changes.
+	cp := Checkpoint{
+		Height:     len(lattice.Blocks),
+		StateHash:  lattice.StateHash,
+		MerkleRoot: lattice.MerkleRoot,
+		Timestamp:  time.Now().Unix(),
+	}
+	selfReport := DetectDivergence(cp, nil)
 	json.NewEncoder(w).Encode(map[string]interface{}{
 		"status":      "online",
 		"engine":      "Go-Lattice " + version,
@@ -168,6 +180,23 @@ func handleStatus(w http.ResponseWriter, r *http.Request) {
 		"blocks":      len(lattice.Blocks),
 		"identities":  lattice.Identities,
 		"trustScores": lattice.TrustScores,
+		// Chain-integrity seam (steady-state slice, additive-only): name the
+		// live local-checkpoint track vs the pending gossip wiring. Served
+		// values only; no gossip, wire, or peer behavior changes.
+		"integrity": DescribeChainIntegrity(),
+		// IDEAS #12 slice 3 (additive-only): checkpoint snapshot (built above
+		// from the already-locked digests). Lets status consumers correlate
+		// the integrity copy with the live height/digests in one call.
+		"checkpoint": cp,
+		// IDEAS #12 slice 4 (additive-only): single-node self-compare through
+		// DetectDivergence with no peers (agreed/total are 1 by construction).
+		// A network-majority verdict needs POST /integrity with peer checkpoints.
+		"integrityCheck": map[string]interface{}{
+			"inSync": selfReport.InSync,
+			"agreed": selfReport.Agreed,
+			"total":  selfReport.Total,
+			"note":   "single-node view; POST /integrity with peer checkpoints for a network-majority verdict",
+		},
 	})
 }
 

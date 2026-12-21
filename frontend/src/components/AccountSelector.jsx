@@ -49,7 +49,7 @@ export function AccountSelector({ currentAccount, onAccountChange }) {
                 className="cyber-input"
                 value={currentAccount?.index || 0}
                 onChange={(e) => onAccountChange(Number(e.target.value))}
-                style={{ width: '100%', padding: '0.8rem', fontSize: '0.9rem', color: '#0ff', background: '#000' }}
+                style={{ width: '100%', padding: '0.8rem', fontSize: '0.9rem', color: 'var(--primary-color, #0ff)', background: '#000' }}
             >
                 {activeAccounts.map(acc => (
                     <option key={acc.index} value={acc.index}>

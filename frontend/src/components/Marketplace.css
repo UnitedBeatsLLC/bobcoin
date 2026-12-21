@@ -1,3 +1,7 @@
+/* White-label note: accent colors consume the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-component fork. Fallbacks keep the
+   default cyber theme when tokens are absent. */
 .marketplace-container {
     width: 100%;
     max-width: 800px;
@@ -9,7 +13,7 @@
 
 .glitch-small {
     font-size: 1.5rem;
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     letter-spacing: 5px;
     margin-bottom: 1rem;
     text-shadow: 2px 2px #ff00ff;
@@ -41,7 +45,7 @@
 
 .market-item:hover {
     transform: translateY(-5px);
-    border-color: #0ff;
+    border-color: var(--primary-color, #0ff);
     box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
 }
 

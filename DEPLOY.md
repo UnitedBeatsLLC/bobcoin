@@ -32,6 +32,8 @@ Heavyweight processes are started at **BelowNormal** priority by both launchers 
 - **SP1 Prover Sidecar (WSL):** `http://localhost:9824` (`GET /health`, `POST /prove`)
 - **Go-Native FHE Blind Oracle:** `http://localhost:4010` (`GET /fhe/health`, `POST /fhe/evaluate`)
 
+Frontend service URLs can be overridden with `VITE_*` env vars (localhost defaults above apply when unset): `VITE_GO_LATTICE_URL`, `VITE_GAME_HTTP_URL`, `VITE_GAME_SIGNALING_URL`, `VITE_GAME_SERVER_URL`, `VITE_SUPERNODE_URL`, `VITE_PROVER_URL`, `VITE_FHE_URL`.
+
 ### SP1 Services (Windows/WSL)
 SP1 has no Windows-native `cargo-prove` (linux/darwin binaries only), so proving and verification run in WSL2 Ubuntu:
 ```powershell

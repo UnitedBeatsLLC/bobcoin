@@ -1,3 +1,7 @@
+/* White-label note: accent chrome consumes the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. */
 .storage-market-container {
     width: 100%;
     max-width: 900px;
@@ -9,7 +13,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid #0ff;
+    border-bottom: 1px solid var(--primary-color, #0ff);
     padding-bottom: 1rem;
     margin-bottom: 2rem;
 }
@@ -66,7 +70,7 @@
 .bids-table th {
     text-align: left;
     padding: 1rem;
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     border-bottom: 1px solid #333;
 }
 

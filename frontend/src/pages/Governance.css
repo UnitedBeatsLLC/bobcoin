@@ -1,3 +1,9 @@
+/* White-label note: accent chrome consumes the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. Vote green (#0f0),
+   danger red (#ff0055), and risk colors are semantic and intentionally
+   untouched. */
 .governance-container {
     width: 100%;
     max-width: 900px;
@@ -22,8 +28,8 @@
 }
 
 .stat.highlight .value {
-    color: #0ff;
-    text-shadow: 0 0 10px #0ff;
+    color: var(--primary-color, #0ff);
+    text-shadow: 0 0 10px var(--primary-color, #0ff);
 }
 
 .stat .label {
@@ -67,7 +73,7 @@
 
 .proposal-card:hover {
     transform: translateX(10px);
-    border-color: #0ff;
+    border-color: var(--primary-color, #0ff);
 }
 
 .prop-header {
@@ -162,7 +168,7 @@
 }
 
 .info-panel h3 {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     margin-bottom: 1rem;
 }
 
@@ -184,7 +190,7 @@
 .audit-label {
     font-size: 0.75rem;
     font-weight: bold;
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     margin-right: 0.5rem;
 }
 

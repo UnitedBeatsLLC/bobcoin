@@ -1,0 +1,135 @@
+/* layout-variants.css — interface-variation hooks for the console layout switch.
+ *
+ * Slice 1 is framework-only: defines the three `data-layout` hooks plus spacing tokens
+ * with the resting `command-driven` values as the defaults, so there is zero visual
+ * change until a later slice wires a layout control and per-variant overrides.
+ * Applied via `document.documentElement.dataset.layout` (see PresentationModeContext.jsx).
+ */
+
+:root {
+    --console-gap: 1rem;
+    --console-max-width: none;
+    --console-stepper-display: none;
+}
+
+html[data-layout="command-driven"] {
+    --console-gap: 1rem;
+    --console-max-width: none;
+    --console-stepper-display: none;
+}
+
+/* Slice 2: compact density lands here. Resting `command-driven` is untouched, so
+ * the default console renders exactly as before; opting into `compact`
+ * (localStorage `bobcoin.layoutVariant`, no switch UI yet) centers the console
+ * at a narrower max width with tighter side padding. `guided` stays reserved. */
+html[data-layout="compact"] {
+    --console-gap: 0.5rem;
+    --console-max-width: 1100px;
+    --console-stepper-display: none;
+}
+
+html[data-layout="compact"] .game-container {
+    max-width: var(--console-max-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+html[data-layout="compact"] .game-container .ui-layer {
+    padding-left: var(--console-gap);
+    padding-right: var(--console-gap);
+}
+
+/* Slice 3 gave `guided` its reading-width values; slice 5 reveals the stepper.
+ * Resting `command-driven` (and `compact`) are untouched, so the default
+ * console renders exactly as before. `GuidedStepper.jsx` returns null unless
+ * the layout is `guided`, so flipping this token to `flex` only affects users
+ * who opted into guided via the LAYOUT cycler or localStorage. */
+html[data-layout="guided"] {
+    --console-gap: 1.25rem;
+    --console-max-width: 800px;
+    --console-stepper-display: flex;
+}
+
+.guided-stepper {
+    display: none;
+}
+
+html[data-layout="guided"] .guided-stepper {
+    display: var(--console-stepper-display);
+}
+
+html[data-layout="guided"] .game-container {
+    max-width: var(--console-max-width);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+html[data-layout="guided"] .game-container .ui-layer {
+    padding-left: var(--console-gap);
+    padding-right: var(--console-gap);
+}
+
+/* Slice 6: guided stepper polish — scoped under `guided` only, so the resting
+ * `command-driven` (and `compact`) console renders exactly as before.
+ * `GuidedStepper.jsx` returns null unless guided is active, and the base
+ * `.guided-stepper` rule above keeps it `display: none` everywhere else, so
+ * these rules can only affect users who opted into guided via the LAYOUT
+ * cycler or localStorage. Spacing reuses the `--console-gap` token and the
+ * active step reuses the central `--primary-color` accent (identical `#0ff`
+ * fallback, no new glow — the standard tenant flattens glows by policy). */
+html[data-layout="guided"] .guided-stepper {
+    gap: var(--console-gap);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    max-width: var(--console-max-width);
+}
+
+html[data-layout="guided"] .guided-step {
+    font-family: monospace;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    padding: 0.4rem 0.6rem;
+    background: transparent;
+    border: 1px solid #555;
+    color: inherit;
+    cursor: pointer;
+}
+
+html[data-layout="guided"] .guided-step.active {
+    border-color: var(--primary-color, #0ff);
+    color: var(--primary-color, #0ff);
+}
+
+/* Slice 7: compact tab-bar density — scoped under `compact` only, so the
+ * resting `command-driven` (and `guided`) console renders exactly as before.
+ * The Dashboard `command-center-tabs` bar keeps its inline flex layout; these
+ * rules only tighten its rhythm (narrower gap, slimmer padding) and shrink
+ * the tab buttons a notch so more tabs fit on ops walls / small screens. */
+html[data-layout="compact"] .command-center-tabs {
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+}
+
+html[data-layout="compact"] .command-center-tabs .cyber-button.small {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.7rem;
+}
+
+/* Slice 8: guided single-column focus — scoped under `guided` only, so the
+ * resting `command-driven` (and `compact`) console renders exactly as before.
+ * The Arcade auxiliary grid carries an inline `gridTemplateColumns:
+ * repeat(auto-fit, minmax(300px, 1fr))` (Dashboard.jsx), so the collapse to
+ * one column at the guided 800px reading width needs `!important` to win over
+ * that inline style. The fullscreen-shortcut rows above each consolidated tab
+ * are inline `display: flex` without wrap, so they gain `flex-wrap` to fold
+ * instead of overflowing the narrow column. Spacing reuses the
+ * `--console-gap` token. */
+html[data-layout="guided"] .arcade-auxiliary-grid {
+    grid-template-columns: 1fr !important;
+    gap: var(--console-gap);
+}
+
+html[data-layout="guided"] .consolidated-tab-content > div:first-child {
+    flex-wrap: wrap;
+}

@@ -937,7 +937,7 @@ export function Vault() {
 
             <div className="vault-summary-grid">
                 <StatCard label="LIQUID BALANCE" value={`${balance} BOB`} accent="#ffd700" />
-                <StatCard label="MY MANIFEST ANCHORS" value={`${stats.published}`} accent="#0ff" />
+                <StatCard label="MY MANIFEST ANCHORS" value={`${stats.published}`} accent="var(--primary-color, #0ff)" />
                 <StatCard label="MY SIGNED ANCHORS" value={`${stats.signed}`} accent="#7dff7d" />
                 <StatCard label="MY LEGACY DATA ANCHORS" value={`${stats.legacy}`} accent="#f0f" />
                 <StatCard label="AVG TRUST SCORE" value={`${stats.avgTrust}/100`} accent="#ff9f43" />
@@ -957,19 +957,19 @@ export function Vault() {
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />
-                    <select className="cyber-input" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)}>
+                    <select className="cyber-input" value={typeFilter} onChange={(e) => setTypeFilter(e.target.value)} title="Filter the archive by record type">
                         <option value="all">ALL TYPES</option>
                         <option value="publish_manifest">MANIFEST ANCHORS</option>
                         <option value="data_anchor">LEGACY DATA ANCHORS</option>
                     </select>
-                    <select className="cyber-input" value={sortMode} onChange={(e) => setSortMode(e.target.value)}>
+                    <select className="cyber-input" value={sortMode} onChange={(e) => setSortMode(e.target.value)} title="Sort the archive records">
                         <option value="recent">SORT: MOST RECENT</option>
                         <option value="trust">SORT: TRUST SCORE</option>
                         <option value="size">SORT: SIZE</option>
                         <option value="name">SORT: NAME</option>
                         <option value="owner">SORT: OWNER</option>
                     </select>
-                    <select className="cyber-input" value={groupMode} onChange={(e) => setGroupMode(e.target.value)}>
+                    <select className="cyber-input" value={groupMode} onChange={(e) => setGroupMode(e.target.value)} title="Group the archive records">
                         <option value="none">GROUP: NONE</option>
                         <option value="owner">GROUP: OWNER</option>
                         <option value="type">GROUP: TYPE</option>
@@ -1054,7 +1054,7 @@ export function Vault() {
                     </div>
                 </div>
                 <div className="vault-summary-grid reliability-summary-grid">
-                    <StatCard label="RECOVERY REPORTS RETAINED" value={`${sourceOverview.totalReports}`} accent="#0ff" />
+                    <StatCard label="RECOVERY REPORTS RETAINED" value={`${sourceOverview.totalReports}`} accent="var(--primary-color, #0ff)" />
                     <StatCard label="DISTINCT SOURCES OBSERVED" value={`${sourceOverview.distinctSources}`} accent="#ffd700" />
                     <StatCard label="7D SOURCE FAILURES" value={`${sourceOverview.recent7dFailures}`} accent="#ff8080" />
                     <StatCard label="7D SOURCE SUCCESSES" value={`${sourceOverview.recent7dSuccesses}`} accent="#7dff7d" />

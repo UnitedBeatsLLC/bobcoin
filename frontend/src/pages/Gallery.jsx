@@ -189,7 +189,7 @@ export function Gallery() {
                                 <p className="nft-desc">{nft.description}</p>
                                 <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
                                     <div className="nft-id">ID: {nft.id.substring(0, 8)}...</div>
-                                    <div style={{fontSize: '0.6rem', color: '#0ff', background: 'rgba(0,255,255,0.1)', padding: '2px 6px', border: '1px solid #0ff'}}>ACC #{nft.accountIndex}</div>
+                                    <div className="acc-badge" style={{fontSize: '0.6rem', color: 'var(--primary-color, #0ff)', background: 'rgba(0,255,255,0.1)', padding: '2px 6px', border: '1px solid var(--primary-color, #0ff)'}}>ACC #{nft.accountIndex}</div>
                                 </div>
                                 <button className="cyber-button small" title="Transfer this NFT artifact to another account" onClick={() => handleTransfer(nft.id)}>TRANSFER</button>
                             </div>

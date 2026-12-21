@@ -299,7 +299,7 @@ export function RhythmGame({ onScoreUpdate, onLogEvent }) {
                 height="100" 
                 style={{position: 'absolute', top: '10px', left: 0, width: '100%', height: '100px', opacity: 0.5, pointerEvents: 'none'}}
             />
-            <div className="matchmaking-panel" style={{position: 'absolute', top: '-60px', left: 0, width: '100%', display: 'flex', justifyContent: 'space-between', color: '#0ff', fontFamily: 'monospace', zIndex: 10}}>
+            <div className="matchmaking-panel" style={{position: 'absolute', top: '-60px', left: 0, width: '100%', display: 'flex', justifyContent: 'space-between', color: 'var(--primary-color, #0ff)', fontFamily: 'monospace', zIndex: 10}}>
                 {matchStatus !== 'IN_GAME' ? (
                     <button className="cyber-button small" title="Find a peer-to-peer rhythm match over WebRTC signaling" onClick={initMatchmaking} disabled={matchStatus === 'SEARCHING' || matchStatus === 'CONNECTING'}>
                         {matchStatus === 'DISCONNECTED' ? 'FIND MATCH (P2P)' : matchStatus === 'SEARCHING' ? 'SEARCHING FOR PEER...' : 'CONNECTING...'}

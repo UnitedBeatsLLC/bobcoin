@@ -7,6 +7,9 @@
 
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { MODES, isFeatureVisible as featureVisible, visibleFeatureIds } from './featureTiers';
+import { DEFAULT_LAYOUT, LAYOUT_STORAGE_KEY, isValidLayout } from './layoutVariants';
+import './theme-standard.css';
+import './layout-variants.css';
 
 const PresentationModeContext = createContext({
     // Safe defaults if ever rendered outside the provider (defensive: high-fanout shared context).
@@ -17,6 +20,8 @@ const PresentationModeContext = createContext({
     isFeatureVisible: () => true,
     visibleFeatureIds: () => [],
     MODES,
+    layout: DEFAULT_LAYOUT,
+    setLayout: () => {},
 });
 const STORAGE_KEY = 'bobcoin.presentationMode';
 
@@ -36,12 +41,46 @@ export function PresentationModeProvider({ children }) {
         } catch { /* private mode / storage full — non-fatal */ }
     }, [mode]);
 
+    // Layout variant (slice 1): persisted, defaults to command-driven so there is no
+    // visual change. Applied as <html data-layout="…"> for the layout-variants.css hooks.
+    const [layout, setLayoutState] = useState(() => {
+        try {
+            const stored = localStorage.getItem(LAYOUT_STORAGE_KEY);
+            return isValidLayout(stored) ? stored : DEFAULT_LAYOUT;
+        } catch {
+            return DEFAULT_LAYOUT;
+        }
+    });
+
+    useEffect(() => {
+        try {
+            localStorage.setItem(LAYOUT_STORAGE_KEY, layout);
+        } catch { /* private mode / storage full — non-fatal */ }
+    }, [layout]);
+
+    useEffect(() => {
+        try {
+            document.documentElement.dataset.layout = layout;
+        } catch { /* non-DOM render — non-fatal */ }
+    }, [layout]);
+
+    // Visual parity: swap the whole-app theme by toggling a class on <html>. `standard` gets a
+    // clean competitor-neutral look (theme-standard.css); `advanced` keeps the cyber-neon theme.
+    // Applied on documentElement so :root CSS variables + body are overridable globally.
+    useEffect(() => {
+        document.documentElement.classList.toggle('theme-standard', mode === MODES.STANDARD);
+    }, [mode]);
+
     const setMode = useCallback((next) => {
         setModeState(next === MODES.ADVANCED ? MODES.ADVANCED : MODES.STANDARD);
     }, []);
 
     const toggleMode = useCallback(() => {
         setModeState((m) => (m === MODES.ADVANCED ? MODES.STANDARD : MODES.ADVANCED));
+    }, []);
+
+    const setLayout = useCallback((next) => {
+        setLayoutState(isValidLayout(next) ? next : DEFAULT_LAYOUT);
     }, []);
 
     const isAdvanced = mode === MODES.ADVANCED;
@@ -57,6 +96,8 @@ export function PresentationModeProvider({ children }) {
                 isFeatureVisible,
                 visibleFeatureIds: () => visibleFeatureIds(mode),
                 MODES,
+                layout,
+                setLayout,
             }}
         >
             {children}

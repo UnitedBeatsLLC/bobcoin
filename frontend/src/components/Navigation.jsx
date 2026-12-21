@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import './Navigation.css';
 import { usePresentationMode } from '../PresentationModeContext';
+import { LAYOUTS, describeLayout } from '../layoutVariants';
 
 /**
  * Sovereign Navigation Hub
@@ -19,7 +20,17 @@ export function Navigation() {
     const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
     const [deferredPrompt, setDeferredPrompt] = useState(null);
     const location = useLocation();
-    const { isAdvanced, toggleMode } = usePresentationMode();
+    const { isAdvanced, toggleMode, layout, setLayout } = usePresentationMode();
+
+    // Layout-variants slice 4: cycle COMMAND → COMPACT → GUIDED. Resting layout
+    // stays `command-driven` so the default console renders exactly as before.
+    const cycleLayout = () => {
+        if (layout === LAYOUTS.COMMAND) setLayout(LAYOUTS.COMPACT);
+        else if (layout === LAYOUTS.COMPACT) setLayout(LAYOUTS.GUIDED);
+        else setLayout(LAYOUTS.COMMAND);
+    };
+    const layoutShort = layout === LAYOUTS.COMMAND ? 'COMMAND' : String(layout).toUpperCase();
+    const layoutTitle = `${describeLayout(layout)} Activate to cycle the console layout variant.`;
 
     useEffect(() => {
         const handleResize = () => setIsMobile(window.innerWidth < 768);
@@ -54,7 +65,23 @@ export function Navigation() {
     const isNetwork = pathname === '/supernode' || pathname === '/explorer' || pathname === '/system' || pathname === '/mobile' || pathname === '/governance';
     const isManual = pathname === '/manual';
 
+    // Mobile/WebView parity (v8.118.8): the bottom tab bar mirrors the same
+    // Standard ⇄ Advanced split as the desktop nav. Previously it hardcoded five
+    // advanced routes, so in `standard` mode four of five tabs (/, /dex,
+    // /governance, /system) hit the ParityGate and bounced to /wallet.
     if (isMobile) {
+        if (!isAdvanced) {
+            return (
+                <nav className="mobile-nav">
+                    <NavLink to="/wallet" className="mobile-item" title="Wallet: accounts, send/receive, token balances, activity."><span className="icon">👛</span></NavLink>
+                    <NavLink to="/swap" className="mobile-item" title="Swap: exchange tokens at the current rate."><span className="icon">💱</span></NavLink>
+                    <NavLink to="/explorer" className="mobile-item" title="Explorer: blocks, transactions, addresses."><span className="icon">🔍</span></NavLink>
+                    <NavLink to="/manual" className="mobile-item" title="Help: user manual and documentation."><span className="icon">📖</span></NavLink>
+                    <button type="button" className="mobile-item" onClick={toggleMode} title="Show Advanced features: Arcade, DeFi suite, Governance, Network Ops."><span className="icon">🛡️</span></button>
+                    <button type="button" className="mobile-item" onClick={cycleLayout} title={layoutTitle}><span className="icon">🗂️</span></button>
+                </nav>
+            );
+        }
         return (
             <nav className="mobile-nav">
                 <NavLink to="/" className="mobile-item" title="Arcade & Mint"><span className="icon">🎮</span></NavLink>
@@ -62,6 +89,8 @@ export function Navigation() {
                 <NavLink to="/wallet" className="mobile-item" title="Privacy Vault"><span className="icon">🔒</span></NavLink>
                 <NavLink to="/governance" className="mobile-item" title="Lattice Governance"><span className="icon">⚖️</span></NavLink>
                 <NavLink to="/system" className="mobile-item" title="Network Ops"><span className="icon">🖥️</span></NavLink>
+                <button type="button" className="mobile-item" onClick={toggleMode} title="Back to Standard mode: Wallet, Swap, Explorer, Help."><span className="icon">⚡</span></button>
+                <button type="button" className="mobile-item" onClick={cycleLayout} title={layoutTitle}><span className="icon">🗂️</span></button>
             </nav>
         );
     }
@@ -82,6 +111,9 @@ export function Navigation() {
                     )}
                     <button className="nav-item" onClick={toggleMode} title="Toggle presentation mode: Standard matches competitors exactly; Advanced reveals Bobcoin's superior features.">
                         <span className="icon">{isAdvanced ? '⚡' : '🛡️'}</span> MODE: {isAdvanced ? 'ADVANCED' : 'STANDARD'}
+                    </button>
+                    <button className="nav-item" onClick={cycleLayout} title={layoutTitle}>
+                        <span className="icon">🗂️</span> LAYOUT: {layoutShort}
                     </button>
                     {isAdvanced ? (<>
                     <NavLink

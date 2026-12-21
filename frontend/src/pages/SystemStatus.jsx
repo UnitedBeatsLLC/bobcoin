@@ -173,7 +173,8 @@ export function SystemStatus() {
         }
 
         try {
-            const res = await fetch('http://localhost:4010/fhe/health');
+            const fheBase = import.meta.env.VITE_FHE_URL || 'http://localhost:4010';
+            const res = await fetch(`${fheBase}/fhe/health`);
             const fhe = await res.json();
             setServices(s => ({ ...s, fhe: `ONLINE (${fhe.scheme || 'BGV blind oracle'})` }));
         } catch {
@@ -304,13 +305,13 @@ export function SystemStatus() {
                 PROTOCOL VERSION: <span className="neon-text">{VERSION}</span>
             </div>
 
-            <Suspense fallback={<div style={{height: '400px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0ff', borderBottom: '1px solid #333', background: '#050505'}}>INITIALIZING 3D TOPOLOGY...</div>}>
+            <Suspense fallback={<div style={{height: '400px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--primary-color, #0ff)', borderBottom: '1px solid #333', background: '#050505'}}>INITIALIZING 3D TOPOLOGY...</div>}>
                 <CyberGrid3D />
             </Suspense>
 
-            <div className="network-sync-panel" style={{background: 'rgba(0,255,255,0.05)', border: '1px solid #0ff', padding: '1.5rem', marginBottom: '2rem', textAlign: 'left'}}>
+            <div className="network-sync-panel discovery-panel" style={{background: 'rgba(0,255,255,0.05)', border: '1px solid var(--primary-color, #0ff)', padding: '1.5rem', marginBottom: '2rem', textAlign: 'left'}}>
                 <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem'}}>
-                    <h3 style={{color: '#0ff', margin: 0}}>LATTICE STATE DISCOVERY</h3>
+                    <h3 style={{color: 'var(--primary-color, #0ff)', margin: 0}}>LATTICE STATE DISCOVERY</h3>
                     <div style={{textAlign: 'right'}}>
                         <div style={{fontSize: '0.6rem', color: '#888'}}>NETWORK STATE HASH</div>
                         <div style={{fontFamily: 'monospace', fontSize: '0.8rem', color: '#ff0055'}}>{networkRoot.substring(0, 32)}...</div>
@@ -442,7 +443,7 @@ export function SystemStatus() {
                         <input type="number" value={fheDemo.score} onChange={e => setFheDemo(d => ({ ...d, score: Number(e.target.value) }))}
                             style={{marginLeft: '0.4rem', width: '7rem', background: '#111', color: '#0f0', border: '1px solid #0f0', padding: '0.3rem'}} />
                     </label>
-                    <button className="cyber-button small" onClick={runFheDemo}>RUN NATIVE FHE ROUND-TRIP</button>
+                    <button className="cyber-button small" onClick={runFheDemo} title="Run a native-Go FHE blind-scoring round-trip: encrypt a score, evaluate (score+10)x2 on ciphertexts via the go-fhe blind oracle, and decrypt the result">RUN NATIVE FHE ROUND-TRIP</button>
                     <span style={{color: '#888', fontSize: '0.75rem'}}>{fheDemo.step}</span>
                 </div>
                 {fheDemo.error && <p style={{color: '#f55', fontSize: '0.75rem'}}>ERROR: {fheDemo.error}</p>}

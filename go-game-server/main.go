@@ -438,11 +438,19 @@ func (s *Service) handleSP1Status(w http.ResponseWriter, r *http.Request) {
 		resp.Body.Close()
 		proverUp = resp.StatusCode == http.StatusOK
 	}
+	// Proving-path seam (steady-state slice, single-seam path source): report
+	// the live path via ActiveProver(). Still simulated; real sp1-sdk proving
+	// stays behind IsRealSP1Proving() until the toolchain work lands.
+	// provingPath equals CurrentProvingPath(); the proving copy keeps the
+	// live-vs-pending wording from DescribeProvingPath() (same pattern as
+	// go-supertorrent slice 5: path from the active seam, copy from Describe).
 	writeJSON(w, http.StatusOK, map[string]interface{}{
 		"verifierDaemon": daemonUp,
 		"proverSidecar":  proverUp,
 		"daemonAddr":     daemonAddr,
 		"proverUrl":      proverURL,
+		"provingPath":    ActiveProver().ProvingPath(),
+		"proving":        DescribeProvingPath(),
 	})
 }
 
@@ -579,6 +587,17 @@ func (s *Service) handleSubmitProof(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Proving seam (steady-state slice, single-seam guard): submissions flow
+	// through ActiveProver(). Still simulated under AI Oracle audit, so the
+	// guard is a no-op today because the active prover is always enabled.
+	// Real sp1-sdk proving stays behind IsRealSP1Proving() until the
+	// toolchain work lands; the proofBytesB64 path in verifyProofWithMetrics
+	// is untouched by this slice.
+	if !ActiveProver().Enabled() {
+		writeJSON(w, http.StatusServiceUnavailable, map[string]interface{}{"success": false, "error": "proving path disabled"})
+		return
+	}
+
 	var req ProofSubmissionRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil || req.Proof == nil {
 		writeJSON(w, http.StatusBadRequest, map[string]interface{}{"success": false, "error": "Invalid proof payload"})
@@ -658,12 +677,17 @@ func (s *Service) handleSubmitProof(w http.ResponseWriter, r *http.Request) {
 		hash = blockHash
 	}
 	_ = recordTransaction(s.db, Transaction{ID: txID, Date: formatDBDate(time.Now()), Amount: amount, Type: "MINT", Hash: hash})
+	// Proving seam (steady-state slice, single-seam success copy): the mint
+	// receipt names the live path via ActiveProver(). Still simulated, so the
+	// served value is unchanged from the only path ever reported; the real
+	// sp1-sdk track stays behind IsRealSP1Proving() until the toolchain lands.
 	writeJSON(w, http.StatusOK, map[string]interface{}{
-		"success":    true,
-		"tx":         txID,
-		"hash":       hash,
-		"zkVerified": true,
-		"oracle":     oracleMetrics,
+		"success":     true,
+		"tx":          txID,
+		"hash":        hash,
+		"zkVerified":  true,
+		"oracle":      oracleMetrics,
+		"provingPath": ActiveProver().ProvingPath(),
 	})
 }
 

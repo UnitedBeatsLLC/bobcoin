@@ -1,3 +1,9 @@
+/* White-label note: accent chrome consumes the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. The fee-notice magenta
+   (#ff0055) is semantic and intentionally untouched, as are the
+   translucent rgba() glows. */
 .gallery-container {
     padding: 2rem;
     max-width: 1400px;
@@ -21,7 +27,7 @@
 }
 
 .mint-panel h2 {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     font-size: 1rem;
     letter-spacing: 2px;
     margin-bottom: 0.5rem;
@@ -52,7 +58,7 @@
 }
 
 .nft-grid-section h2 {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     font-size: 1rem;
     letter-spacing: 2px;
     margin-bottom: 2rem;
@@ -78,7 +84,7 @@
 }
 
 .nft-card:hover {
-    border-color: #0ff;
+    border-color: var(--primary-color, #0ff);
     box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
 }
 

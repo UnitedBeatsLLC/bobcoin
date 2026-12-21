@@ -1,3 +1,9 @@
+/* White-label note: accent chrome consumes the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. Success green (#0f0),
+   stealth magenta (#ff00ff) and translucent rgba() glows are semantic and
+   intentionally untouched. */
 .wallet-container {
     width: 100%;
     max-width: 900px;
@@ -7,7 +13,7 @@
 
 .wallet-card {
     background: linear-gradient(135deg, rgba(20, 20, 20, 0.9), rgba(40, 40, 50, 0.9));
-    border: 2px solid #0ff;
+    border: 2px solid var(--primary-color, #0ff);
     border-radius: 10px;
     padding: 2rem;
     margin-bottom: 3rem;
@@ -68,7 +74,7 @@
 
 .currency {
     font-size: 1.5rem;
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     margin-right: 1rem;
 }
 
@@ -102,8 +108,8 @@
 
 .copy-btn {
     background: transparent;
-    border: 1px solid #0ff;
-    color: #0ff;
+    border: 1px solid var(--primary-color, #0ff);
+    color: var(--primary-color, #0ff);
     padding: 0.2rem 0.5rem;
     cursor: pointer;
 }
@@ -137,11 +143,11 @@
 }
 
 .setting-card:hover {
-    border-color: #0ff;
+    border-color: var(--primary-color, #0ff);
 }
 
 .setting-card h3 {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     font-size: 1rem;
     margin-top: 0;
     margin-bottom: 1rem;
@@ -174,5 +180,5 @@
 
 input[type="range"] {
     width: 100%;
-    accent-color: #0ff;
+    accent-color: var(--primary-color, #0ff);
 }

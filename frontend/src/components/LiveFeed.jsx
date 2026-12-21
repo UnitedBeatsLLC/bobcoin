@@ -72,7 +72,7 @@ export function LiveFeed() {
     return (
         <div className="live-feed" style={{border: '1px solid #333', padding: '1rem', marginTop: '2rem'}}>
             <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem'}}>
-                <h3 style={{color: '#0ff', margin: 0, letterSpacing: '2px'}}>
+                <h3 style={{color: 'var(--primary-color, #0ff)', margin: 0, letterSpacing: '2px'}}>
                     <span style={{
                         display: 'inline-block',
                         width: '8px',
@@ -91,13 +91,13 @@ export function LiveFeed() {
                     <label style={{color: '#888', fontSize: '0.7rem', display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer'}}
                            title="Toggle block confirmation sound effects">
                         <input type="checkbox" checked={soundEnabled} onChange={() => setSoundEnabled(!soundEnabled)} 
-                               style={{accentColor: '#0ff'}} />
+                               style={{accentColor: 'var(--primary-color, #0ff)'}} />
                         🔊
                     </label>
                 </div>
             </div>
 
-            <div style={{maxHeight: '300px', overflowY: 'auto', scrollbarWidth: 'thin', scrollbarColor: '#0ff #111'}}>
+            <div style={{maxHeight: '300px', overflowY: 'auto', scrollbarWidth: 'thin', scrollbarColor: 'var(--primary-color, #0ff) #111'}}>
                 {feed.length === 0 && (
                     <div style={{color: '#555', textAlign: 'center', padding: '2rem', fontSize: '0.8rem'}}>
                         {connected ? 'WAITING FOR BLOCKS...' : 'CONNECTING TO LATTICE...'}
@@ -122,7 +122,7 @@ export function LiveFeed() {
                         }}>
                             {item.type?.toUpperCase()}
                         </span>
-                        <span style={{color: '#0ff', fontFamily: 'monospace'}} title={item.account}>
+                        <span style={{color: 'var(--primary-color, #0ff)', fontFamily: 'monospace'}} title={item.account}>
                             {truncate(item.account)}
                         </span>
                         <span style={{color: '#666', fontFamily: 'monospace'}} title={item.hash}>

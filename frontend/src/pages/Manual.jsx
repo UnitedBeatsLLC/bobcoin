@@ -157,6 +157,33 @@ const SECTIONS = {
                 </div>
             </>
         )
+    },
+    SURFACE: {
+        title: "7. SURFACE MODES & LAYOUTS",
+        content: (
+            <>
+                <h2>ONE SURFACE, THREE DENSITIES</h2>
+                <p>
+                    The console defaults to a competitor-familiar wallet, swap, explorer, and help surface.
+                    The full sovereign stack (arcade minting, storage, FHE lab, chain integrity, casino, quadratic DAO)
+                    stays one switch away — nothing is deleted, only grouped behind the mode toggle.
+                </p>
+                <div className="tech-stack">
+                    <div className="tech-item">
+                        <h4>STANDARD / ADVANCED SWITCH</h4>
+                        <p>Use the Navigation toggle to flip modes. Standard is the default and persists in localStorage; advanced routes redirect to Wallet while in standard mode.</p>
+                    </div>
+                    <div className="tech-item">
+                        <h4>LAYOUT DENSITIES</h4>
+                        <p>Use the LAYOUT cycler (COMMAND → COMPACT → GUIDED) to change density. Guided shows an 8-step strip; the choice persists as bobcoin.layoutVariant. Resting default is command-driven.</p>
+                    </div>
+                    <div className="tech-item">
+                        <h4>FIAT & SERVICE URLS</h4>
+                        <p>BUY WITH CARD stays disabled until a third-party provider is picked — no redirect, key, or custody touch. Service URLs follow VITE_* overrides (lattice, game, signaling, supernode, prover, FHE) with localhost defaults.</p>
+                    </div>
+                </div>
+            </>
+        )
     }
 };
 
@@ -199,7 +226,7 @@ export function Manual() {
                     {SECTIONS[activeSection].content}
                     <div style={{marginTop: '3rem', borderTop: '1px solid #333', paddingTop: '2rem', textAlign: 'right'}}>
                         <button type="button" className="cyber-button" title="Continue to the next manual chapter" onClick={handleNext}>
-                            {activeSection === 'FHE' ? 'COMPLETE INITIATION' : 'NEXT CHAPTER'}
+                            {activeSection === 'SURFACE' ? 'COMPLETE INITIATION' : 'NEXT CHAPTER'}
                         </button>
                     </div>
                 </div>

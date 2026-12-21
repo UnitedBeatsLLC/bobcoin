@@ -1,7 +1,7 @@
 {
   "name": "bobcoin-frontend",
   "private": true,
-  "version": "8.117.31",
+  "version": "8.118.117",
   "type": "module",
   "scripts": {
     "dev": "vite",

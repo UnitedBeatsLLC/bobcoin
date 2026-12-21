@@ -109,16 +109,16 @@
 ## Architecture Decision: Service Canonicalization
 The `go-game-server` and `go-supertorrent` services are now the official canonical microservices. The Node.js equivalents are officially marked for deprecation.
 
-## Parity-First Presentation Layer (active — v8.118.0+)
-Goal: customer-facing surfaces (web, mobile, white-label) are visually/functionally identical to comparable competitors **by default** (`standard` mode), while every superior/unique Bobcoin capability is preserved but hidden behind a global **Standard ⇄ Advanced** switch. Yields: instant competitor parity + a demonstrable "we match them — and with one switch, we do much more" + a framework to iterate interface variations toward maximum intuitiveness.
+## Parity-First Presentation Layer (shipped v8.118.0+; doctrine change pending — v8.118.116)
+Shipped: customer-facing surfaces match competitors by default (`standard` mode) with Bobcoin-unique capabilities behind a global **Standard ⇄ Advanced** switch. Doctrine note: Dec 18 FINAL ruling (One UI by default — organizing, not hiding; Simple/Advanced only case-by-case per surface by Robert, never blanket mode/tier gate) supersedes this blanket system on paper; no code migration until multi-model debate + Robert decision. Current system stays intact; never delete/disable/narrow a feature to pass.
 - [x] `featureTiers.js` registry (every surface tagged `standard`/`advanced` + competitor mapping)
 - [x] `PresentationModeContext.jsx` (the switch; default `standard`; localStorage)
 - [x] Mode-aware `Navigation` + always-visible toggle
 - [x] `ParityGate` route guard (strict parity on direct URL access)
 - [x] `docs/UI_PARITY_AUDIT.md` (element-by-element MetaMask/Phantom audit + tier map)
-- [ ] DEX/Explorer competitor audits; dashboard consolidation; white-label + mobile parity; layout variants
+- [x] DEX/Explorer competitor audits; dashboard consolidation; white-label + mobile parity; layout variants — COMPLETE (docs close-out 2026-12-21, shell down, no code change): DEX→Uniswap/Jupiter + Explorer→Etherscan/Solscan audits + scorecard in `docs/UI_PARITY_AUDIT.md` §6–§8 (TODO:107 done); dashboard consolidation 8-tab purity verified `Dashboard.jsx:416-629` (TODO:106 COMPLETE 8.118.76); white-label theming check cyan inventory closed + standard-tenant glow neutralization (TODO:108 COMPLETE 8.118.88); mobile/WebView parity `Navigation.jsx` mobile branch (TODO:109 done 8.118.8); layout variants compact/guided/command-driven + stepper + switch UI (TODO:110 COMPLETE 8.118.86). Remaining parity implementation: none (fiat on-ramp stays external-provider gap, owner provider pick pending).
 
 ## Long-Horizon (warm baseline maintained)
 - [ ] React Native mobile app (Phase 1+ — `@bobcoin/core` shared crypto core is ready)
-- [ ] IDEAS #13: real BT-wire SPoRA seeding for server peers (two-transport model; heavy dep, needs decision)
+- [ ] IDEAS #13: real BT-wire SPoRA seeding for server peers (two-transport model; heavy dep, needs decision — slice 1 done 8.118.89: `transport.go` framework, `bt-wire` reserved + disabled, zero new deps, behavior unchanged)
 - [ ] Groth16 / prover-network — blocked (no Windows `cargo-prove`; Docker registry denied)

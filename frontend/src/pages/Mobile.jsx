@@ -160,7 +160,7 @@ export function Mobile() {
                             value={activityType}
                             onChange={(e) => setActivityType(e.target.value)}
                             className="cyber-select"
-                            style={{background: '#0a0a0a', border: '1px solid #333', color: '#0ff', padding: '0.4rem 0.8rem', borderRadius: '4px', fontFamily: 'monospace'}}
+                            style={{background: '#0a0a0a', border: '1px solid #333', color: 'var(--primary-color, #0ff)', padding: '0.4rem 0.8rem', borderRadius: '4px', fontFamily: 'monospace'}}
                             title="Select physical activity modality for biometric verification"
                         >
                             <option value="WALK">WALK</option>
@@ -209,7 +209,7 @@ export function Mobile() {
                     <div className="metric-info">
                         <h3>METABOLIC BURN</h3>
                         <p className="value">{caloriesBurned} KCAL</p>
-                        <span style={{fontSize: '0.65rem', color: '#0ff'}}>ACTIVE EXPENDITURE</span>
+                        <span style={{fontSize: '0.65rem', color: 'var(--primary-color, #0ff)'}}>ACTIVE EXPENDITURE</span>
                     </div>
                 </div>
 
@@ -230,7 +230,7 @@ export function Mobile() {
             <div className="network-info">
                 <h3>NETWORK SYNC (PoST)</h3>
                 <p>Node ID: <span>mob_{Math.random().toString(36).substr(2, 6)}</span></p>
-                <p>Current Challenge: <span style={{fontFamily: 'monospace', color: '#0ff'}}>{currentChallenge || 'WAITING...'}</span></p>
+                <p>Current Challenge: <span style={{fontFamily: 'monospace', color: 'var(--primary-color, #0ff)'}}>{currentChallenge || 'WAITING...'}</span></p>
                 <p>Local Plots (Hashes): <span style={{fontFamily: 'monospace'}}>{plotCount}</span></p>
                 <p>Peers Connected: <span>{miningActive ? Math.floor(Math.random() * 5) + 1 : 0}</span></p>
                 <p>Battery Temp: <span style={{color: miningActive ? '#ff0055' : '#0f0'}}>{miningActive ? '38°C' : '28°C'}</span></p>

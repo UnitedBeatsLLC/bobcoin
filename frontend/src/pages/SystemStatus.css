@@ -1,3 +1,7 @@
+/* White-label note: accent chrome consumes the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. */
 .system-container {
     width: 100%;
     max-width: 1000px;
@@ -8,7 +12,7 @@
 .version-display {
     font-size: 1.5rem;
     margin-bottom: 3rem;
-    border-bottom: 1px solid #0ff;
+    border-bottom: 1px solid var(--primary-color, #0ff);
     padding-bottom: 1rem;
     display: inline-block;
 }
@@ -68,11 +72,11 @@
     text-align: left;
     background: rgba(10, 10, 20, 0.9);
     padding: 2rem;
-    border: 1px dashed #0ff;
+    border: 1px dashed var(--primary-color, #0ff);
 }
 
 .architecture-view h2 {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     margin-top: 0;
 }
 

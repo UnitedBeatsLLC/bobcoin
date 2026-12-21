@@ -145,7 +145,7 @@ export function CyberGrid3D() {
                 <ambientLight intensity={0.5} />
                 <NetworkMesh />
             </Canvas>
-            <div style={{ position: 'absolute', bottom: '10px', left: '10px', color: '#0ff', fontFamily: 'monospace', fontSize: '0.8rem', pointerEvents: 'none' }}>
+            <div style={{ position: 'absolute', bottom: '10px', left: '10px', color: 'var(--primary-color, #0ff)', fontFamily: 'monospace', fontSize: '0.8rem', pointerEvents: 'none' }}>
                 <span className="glitch" data-text="CONSENSUS MATRIX v7.2.0">CONSENSUS MATRIX v7.2.0</span>
             </div>
         </div>

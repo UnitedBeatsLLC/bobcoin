@@ -4,6 +4,7 @@ import { generateKeypair, encryptMemo, decryptMemo, deriveKeypair, generateSteal
 import { checkAndUnlock } from '../AchievementService';
 import { Block } from '../Block';
 import { SignConfirmModal } from '../components/SignConfirmModal';
+import { describeFiatRamp } from '../fiatRamp';
 import './Wallet.css';
 
 export function Wallet() {
@@ -351,12 +352,12 @@ export function Wallet() {
             <div className="wallet-container" style={{display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', minHeight: '60vh'}}>
                 <h1 className="glitch" data-text="INITIALIZE WALLET">INITIALIZE WALLET</h1>
                 <p style={{color: '#ff0055', marginBottom: '2rem'}}>MASH KEYBOARD TO GENERATE ED25519 ENTROPY SEED</p>
-                <div style={{background: '#000', border: '1px solid #0ff', padding: '1rem', width: '100%', maxWidth: '600px', minHeight: '150px', fontFamily: 'monospace', color: '#0f0', wordBreak: 'break-all', boxShadow: '0 0 20px rgba(0, 255, 255, 0.2)'}}>
+                <div className="entropy-display" style={{background: '#000', border: '1px solid var(--primary-color, #0ff)', padding: '1rem', width: '100%', maxWidth: '600px', minHeight: '150px', fontFamily: 'monospace', color: '#0f0', wordBreak: 'break-all', boxShadow: '0 0 20px rgba(0, 255, 255, 0.2)'}}>
                     {typedEntropy}
                     <span className="cursor" style={{animation: 'blink 1s infinite'}}>█</span>
                 </div>
                 <div className="progress-bar" style={{width: '100%', maxWidth: '600px', background: '#111', marginTop: '1rem', height: '10px'}}>
-                    <div className="fill" style={{background: '#0ff', height: '100%', width: `${(typedEntropy.length / 64) * 100}%`, transition: 'width 0.1s'}}></div>
+                    <div className="fill" style={{background: 'var(--primary-color, #0ff)', height: '100%', width: `${(typedEntropy.length / 64) * 100}%`, transition: 'width 0.1s'}}></div>
                 </div>
 
                 {typedEntropy.length >= 64 && (
@@ -444,7 +445,7 @@ export function Wallet() {
                                     justifyContent: 'space-between', 
                                     padding: '0.6rem 1rem', 
                                     background: accountIndex === acc.index ? 'rgba(0, 255, 255, 0.1)' : '#111',
-                                    border: `1px solid ${accountIndex === acc.index ? '#0ff' : '#222'}`,
+                                    border: `1px solid ${accountIndex === acc.index ? 'var(--primary-color, #0ff)' : '#222'}`,
                                     cursor: 'pointer',
                                     fontSize: '0.8rem',
                                     position: 'relative',
@@ -598,6 +599,16 @@ export function Wallet() {
                 </div>
 
                 <div className="setting-card">
+                    <h3 style={{color: 'var(--primary-color, #0ff)'}}>BUY WITH CARD</h3>
+                    <p className="description">
+                        {describeFiatRamp()}
+                    </p>
+                    <button className="cyber-button secondary" disabled style={{width: '100%', cursor: 'not-allowed', opacity: 0.6}} title="Buy BOB with a card via a third-party on-ramp (not configured yet — provider pending owner decision)">
+                        BUY BOB (COMING SOON)
+                    </button>
+                </div>
+
+                <div className="setting-card">
                     <h3>RING SIGNATURES (CLSAG)</h3>
                     <div className="control">
                         <label>RING SIZE: {ringSize}</label>
@@ -635,8 +646,8 @@ export function Wallet() {
                     </div>
 
                     {showContacts && (
-                        <div className="address-book" style={{background: '#050505', border: '1px solid #0ff', padding: '1.5rem', marginTop: '1.5rem', textAlign: 'left', width: '100%'}}>
-                            <h3 style={{color: '#0ff', marginTop: 0}}>SOVEREIGN CONTACTS</h3>
+                        <div className="address-book" style={{background: '#050505', border: '1px solid var(--primary-color, #0ff)', padding: '1.5rem', marginTop: '1.5rem', textAlign: 'left', width: '100%'}}>
+                            <h3 style={{color: 'var(--primary-color, #0ff)', marginTop: 0}}>SOVEREIGN CONTACTS</h3>
                             <div style={{display: 'flex', gap: '0.5rem', marginBottom: '1rem'}}>
                                 <input className="cyber-input" style={{flex: 1}} placeholder="Name..." value={contactName} onChange={e => setContactName(e.target.value)} />
                                 <input className="cyber-input" style={{flex: 2}} placeholder="Public Key..." value={contactAddr} onChange={e => setContactAddr(e.target.value)} />
@@ -644,7 +655,7 @@ export function Wallet() {
                             </div>
                             <div className="contact-list" style={{maxHeight: '200px', overflowY: 'auto'}}>
                                 {Object.entries(contacts).map(([addr, name]) => (
-                                    <div key={addr} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#111', padding: '0.5rem', marginBottom: '0.4rem', borderLeft: '2px solid #0ff'}}>
+                                    <div key={addr} style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: '#111', padding: '0.5rem', marginBottom: '0.4rem', borderLeft: '2px solid var(--primary-color, #0ff)'}}>
                                         <div>
                                             <div style={{color: '#fff', fontSize: '0.85rem'}}>{name}</div>
                                             <div style={{color: '#444', fontSize: '0.7rem', fontFamily: 'monospace'}}>{addr.slice(0, 16)}...</div>
@@ -669,7 +680,7 @@ export function Wallet() {
                             </div>
                             
                             <div style={{marginTop: '2rem', borderTop: '1px solid #222', paddingTop: '1rem'}}>
-                                <h3 style={{color: '#0ff'}}>RESTORE FROM SEED</h3>
+                                <h3 style={{color: 'var(--primary-color, #0ff)'}}>RESTORE FROM SEED</h3>
                                 <input 
                                     className="cyber-input" 
                                     placeholder="Enter 12-word mnemonic..." 
@@ -687,10 +698,10 @@ export function Wallet() {
                             <div style={{color: '#ff0055', fontSize: '0.7rem', marginBottom: '0.5rem'}}>DO NOT SHARE YOUR PRIVATE KEYS</div>
                             
                             <div style={{fontSize: '0.7rem', color: '#888', marginTop: '0.5rem'}}>PUBLIC ADDRESS (ED25519):</div>
-                            <code style={{display: 'block', wordBreak: 'break-all', fontSize: '0.8rem', color: '#0ff'}}>{keypair ? keypair.publicKey : '...'}</code>
+                            <code style={{display: 'block', wordBreak: 'break-all', fontSize: '0.8rem', color: 'var(--primary-color, #0ff)'}}>{keypair ? keypair.publicKey : '...'}</code>
                             
                             <div style={{fontSize: '0.7rem', color: '#888', marginTop: '0.5rem'}}>PUBLIC MESSAGING KEY (X25519):</div>
-                            <code style={{display: 'block', wordBreak: 'break-all', fontSize: '0.8rem', color: '#0ff'}}>{keypair ? keypair.boxPublicKey : '...'}</code>
+                            <code style={{display: 'block', wordBreak: 'break-all', fontSize: '0.8rem', color: 'var(--primary-color, #0ff)'}}>{keypair ? keypair.boxPublicKey : '...'}</code>
                             
                             <div style={{fontSize: '0.7rem', color: '#888', marginTop: '1rem', borderTop: '1px dashed #333', paddingTop: '0.5rem'}}>PRIVATE SIGNING KEY:</div>
                             <code style={{display: 'block', wordBreak: 'break-all', fontSize: '0.8rem'}}>{keypair ? keypair.privateKey : '...'}</code>
@@ -748,7 +759,7 @@ export function Wallet() {
                                         <span style={{color: '#555', filter: 'blur(3px)'}}>XX.XX</span>
                                     )}
                                 </td>
-                                <td style={{padding: '1rem', fontFamily: 'monospace', color: '#0ff'}}>{tx.hash}</td>
+                                <td style={{padding: '1rem', fontFamily: 'monospace', color: 'var(--primary-color, #0ff)'}}>{tx.hash}</td>
                                 <td style={{padding: '1rem'}}>
                                     <button
                                         className="cyber-button"

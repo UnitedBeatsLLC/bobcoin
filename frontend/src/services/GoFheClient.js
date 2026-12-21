@@ -18,7 +18,7 @@
 //   /fhe/evaluate        — the blind ORACLE evaluates (score+bonus)*factor, no sk.
 //   bobcoinDecryptScore  — the browser CLIENT decrypts the result.
 
-const SERVICE_URL = 'http://localhost:4010'; // go-fhe/cmd/fhe-service
+const SERVICE_URL = import.meta.env.VITE_FHE_URL || 'http://localhost:4010'; // go-fhe/cmd/fhe-service
 
 // wasmReady memoizes the (async) WASM boot so we only pay the 12.5 MB load once.
 let wasmReady = null;

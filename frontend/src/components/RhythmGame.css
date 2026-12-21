@@ -1,10 +1,13 @@
+/* White-label tenant override point: override :root vars only (see frontend/src/index.css),
+   no per-component fork. Accent chrome resolves through var(--primary-color, #0ff);
+   fallbacks preserve the exact default cyber theme. */
 .rhythm-game-container {
     position: relative;
     width: 300px;
     height: 500px;
     background: #000;
-    border: 2px solid #0ff;
-    box-shadow: 0 0 20px #0ff;
+    border: 2px solid var(--primary-color, #0ff);
+    box-shadow: 0 0 20px var(--primary-color, #0ff);
     margin: 0 auto 2rem;
     overflow: hidden;
 }
@@ -64,7 +67,7 @@
 }
 
 .feedback-perfect { color: #0f0; text-shadow: 0 0 10px #0f0; }
-.feedback-good { color: #0ff; text-shadow: 0 0 10px #0ff; }
+.feedback-good { color: var(--primary-color, #0ff); text-shadow: 0 0 10px var(--primary-color, #0ff); }
 .feedback-miss { color: #f00; text-shadow: 0 0 10px #f00; }
 
 .key-labels {

@@ -1,3 +1,7 @@
+/* White-label note: accent chrome consumes the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. */
 .staking-container {
     padding: 2rem;
     max-width: 1000px;
@@ -26,7 +30,7 @@
 }
 
 .stat-panel.liquid {
-    border-color: #0ff;
+    border-color: var(--primary-color, #0ff);
 }
 
 .stat-panel .label {

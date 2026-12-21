@@ -1,3 +1,7 @@
+/* White-label note: accent colors consume the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. */
 .dex-container {
     padding: 2rem;
     max-width: 800px;
@@ -43,7 +47,7 @@
 }
 
 .token-label {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     font-weight: bold;
     font-size: 1.2rem;
     min-width: 60px;
@@ -59,6 +63,53 @@
     font-size: 0.8rem;
     font-family: monospace;
     margin: 1rem 0;
+}
+
+.pool-selector {
+    text-align: left;
+    margin-bottom: 1.5rem;
+}
+
+.pool-selector label {
+    display: block;
+    color: #666;
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.pool-selector select.cyber-input {
+    font-size: 1rem;
+}
+
+.route-display {
+    color: #888;
+    font-size: 0.8rem;
+    font-family: monospace;
+    margin-top: 0.5rem;
+}
+
+.price-curve {
+    color: #888;
+    font-size: 0.8rem;
+    font-family: monospace;
+    margin: 1rem 0 0;
+    border: 1px solid #222;
+    padding: 0.75rem;
+    background: rgba(0, 255, 255, 0.03);
+}
+
+.price-curve-head {
+    color: var(--primary-color, #0ff);
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.price-curve-cap {
+    color: #555;
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    margin-top: 0.5rem;
 }
 
 .dex-footer {

@@ -1,3 +1,9 @@
+/* White-label note: accent chrome consumes the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. Status colors (#0f0 won,
+   #f00 lost, #ff0 processing, #ff0055 subtitle) are semantic and
+   intentionally untouched. */
 .casino-container {
     padding: 2rem;
     max-width: 1000px;
@@ -88,7 +94,7 @@
 }
 
 .history-row .hash {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
 }
 
 .history-row .won {

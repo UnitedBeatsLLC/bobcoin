@@ -25,8 +25,9 @@ repo should be treated as a financial instrument or used to store value.
 The tree is a bot-assisted working workspace (session markers, build reports,
 per-assistant instruction files included) where several architectural attempts
 sit side by side — the Go and Rust variants of the same components are
-alternatives, not a stack. Version numbers in commit messages (v8.116.x as of
-November 2026) reflect the author's internal release cadence, not a shipped
+alternatives, not a stack. Version numbers in commit messages (v8.118.x per CHANGELOG 2026-12-21;
+VERSION.md reads 8.118.117, frontend/package.json 8.118.117 — verified by file read
+2026-12-21) reflect the author's internal release cadence, not a shipped
 product.
 
 Part of Robert Pelloni's bob\* ecosystem (bob's game, bobzilla, …). Concept
@@ -34,6 +35,7 @@ stage; kept for the design work and the proof-of-play idea.
 
 ## Last significant activity
 
+- **2026-12-14 (CHANGELOG) / VERSION.md 8.118.10** — Parity-First UI: DEX CSS white-label slice — accents consume central tokens (8.118.10); DEX honest price-curve SVG from live reserves (8.118.9); mobile bottom nav mirrors Standard ⇄ Advanced split (8.118.8). Standard ⇄ Advanced presentation modes (`featureTiers.js` + `PresentationModeContext` + `ParityGate`); DEX (Uniswap/Jupiter) + Explorer (Etherscan/Solscan) audits in `docs/UI_PARITY_AUDIT.md` §§6–8 with scorecard; `@bobcoin/core` Phase 0 shared key derivation. (Verified by file read 2026-12-14; git HEAD not re-verified — shell down.)
 - **2026-11-12** — merge of a Jules session branch into main.
 - **2026-11-09–10** — a run of v8.116.7–v8.116.9 releases: AI Oracle /
   neural-governance telemetry, stealth-address scanning, vitality-proof

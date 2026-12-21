@@ -137,7 +137,7 @@ export function StorageMarket() {
                 
                 {myAnchors.length > 0 && (
                     <div className="archive-selector" style={{ marginBottom: '1.5rem', textAlign: 'left', background: 'rgba(0,255,255,0.05)', padding: '1rem', border: '1px solid #111' }}>
-                        <label style={{ display: 'block', color: '#0ff', fontSize: '0.7rem', marginBottom: '0.5rem', letterSpacing: '1px' }}>USE ANCHORED MANIFEST</label>
+                        <label style={{ display: 'block', color: 'var(--primary-color, #0ff)', fontSize: '0.7rem', marginBottom: '0.5rem', letterSpacing: '1px' }}>USE ANCHORED MANIFEST</label>
                         <div style={{ display: 'flex', gap: '0.5rem' }}>
                             <select 
                                 className="cyber-input" 

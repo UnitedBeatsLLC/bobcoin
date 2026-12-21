@@ -26,7 +26,7 @@ export function SupernodeControls({ onAdd }) {
                             onChange={(e) => setMagnet(e.target.value)}
                             placeholder="magnet:?xt=urn:btih:..."
                             className="cyber-input"
-                            style={{flex: 1, background: '#111', border: '1px solid #333', color: '#0ff', padding: '0.5rem', fontFamily: 'monospace'}}
+                            style={{flex: 1, background: '#111', border: '1px solid #333', color: 'var(--primary-color, #0ff)', padding: '0.5rem', fontFamily: 'monospace'}}
                         />
                         <button type="submit" className="cyber-button small" title="Seed this torrent from the supernode" style={{fontSize: '0.8rem', padding: '0.5rem 1rem'}}>SEED</button>
                     </div>
@@ -36,7 +36,7 @@ export function SupernodeControls({ onAdd }) {
             <div className="control-group" style={{marginTop: '1.5rem'}}>
                 <div className="label-row" style={{display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem'}}>
                     <label style={{color: '#888', fontSize: '0.8rem'}}>BANDWIDTH LIMIT (GLOBAL)</label>
-                    <span className="value" style={{color: '#0ff'}}>{bandwidth === 100 ? 'UNLIMITED' : `${bandwidth} MB/s`}</span>
+                    <span className="value" style={{color: 'var(--primary-color, #0ff)'}}>{bandwidth === 100 ? 'UNLIMITED' : `${bandwidth} MB/s`}</span>
                 </div>
                 <input
                     type="range"

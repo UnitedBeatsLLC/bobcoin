@@ -1,3 +1,7 @@
+/* White-label note: accent chrome consumes the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. */
 .mobile-container {
     width: 100%;
     max-width: 600px;
@@ -30,8 +34,8 @@
 
 .cyber-button {
     background: transparent;
-    border: 1px solid #0ff;
-    color: #0ff;
+    border: 1px solid var(--primary-color, #0ff);
+    color: var(--primary-color, #0ff);
     padding: 0.8rem 1.5rem;
     font-family: inherit;
     font-weight: bold;
@@ -74,7 +78,7 @@
 }
 
 .metric-card.highlight {
-    border-color: #0ff;
+    border-color: var(--primary-color, #0ff);
     box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
 }
 
@@ -97,7 +101,7 @@
 }
 
 .highlight .value {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
 }
 
 .network-info {
@@ -120,5 +124,5 @@
 }
 
 .network-info span {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
 }

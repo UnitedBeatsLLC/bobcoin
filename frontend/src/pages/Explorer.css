@@ -1,3 +1,8 @@
+/* White-label note: accent chrome consumes the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. Semantic .type-* block-type
+   colors and translucent rgba() glows are intentionally untouched. */
 .explorer-container {
     padding: 2rem;
     max-width: 1400px;
@@ -13,7 +18,7 @@
 
 .stat-card {
     background: rgba(0, 255, 255, 0.05);
-    border: 1px solid #0ff;
+    border: 1px solid var(--primary-color, #0ff);
     padding: 1.5rem;
     text-align: center;
     display: flex;
@@ -46,7 +51,7 @@
 }
 
 .auto-refresh-toggle {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     font-size: 0.8rem;
     display: flex;
     align-items: center;
@@ -56,7 +61,7 @@
 }
 
 .auto-refresh-toggle input[type="checkbox"] {
-    accent-color: #0ff;
+    accent-color: var(--primary-color, #0ff);
 }
 
 .explorer-grid {
@@ -68,7 +73,7 @@
 
 .account-list h2,
 .chain-detail h2 {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     font-size: 1rem;
     margin-bottom: 1rem;
     letter-spacing: 2px;
@@ -81,7 +86,7 @@
     max-height: 600px;
     overflow-y: auto;
     scrollbar-width: thin;
-    scrollbar-color: #0ff #111;
+    scrollbar-color: var(--primary-color, #0ff) #111;
 }
 
 .account-row {
@@ -98,17 +103,17 @@
 
 .account-row:hover {
     background: rgba(0, 255, 255, 0.1);
-    border-color: #0ff;
+    border-color: var(--primary-color, #0ff);
 }
 
 .account-row.selected {
     background: rgba(0, 255, 255, 0.15);
-    border-color: #0ff;
+    border-color: var(--primary-color, #0ff);
     box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
 }
 
 .account-key {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     font-family: monospace;
 }
 
@@ -131,7 +136,7 @@
 }
 
 .block-card:hover {
-    border-color: #0ff;
+    border-color: var(--primary-color, #0ff);
 }
 
 .block-header {
@@ -185,7 +190,7 @@
 }
 
 .field-value.hash {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
 }
 
 .field-value.spora {

@@ -1,3 +1,7 @@
+/* White-label note: accent colors consume the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-component fork. Fallbacks keep the
+   default cyber theme when tokens are absent. */
 .splash-screen {
     position: fixed;
     top: 0;
@@ -56,8 +60,8 @@
 
 .progress-bar-fill {
     height: 100%;
-    background: #0ff;
-    box-shadow: 0 0 15px #0ff;
+    background: var(--primary-color, #0ff);
+    box-shadow: 0 0 15px var(--primary-color, #0ff);
     transition: width 0.4s ease-out;
 }
 

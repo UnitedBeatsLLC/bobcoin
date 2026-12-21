@@ -1,0 +1,251 @@
+/* theme-standard.css — competitor-parity visual theme for `standard` presentation mode.
+ *
+ * Applied by toggling the `theme-standard` class on <html> (see PresentationModeContext.jsx).
+ * GOAL: make `standard` mode visually familiar to users of competing products (MetaMask /
+ * Phantom / Uniswap) — clean modern-web3 look: neutral dark surfaces, clean sans typography,
+ * a restrained accent, subtle borders, and NO cyber-neon glow. `advanced` mode keeps the
+ * cyber-neon "Sovereign" theme entirely untouched (this file only styles under html.theme-standard).
+ *
+ * Strategy: override the CSS custom properties defined in index.css :root (so the base chrome
+ * recolors), then de-cyber the shared chrome classes (.cyber-button/.cyber-input/.cyber-nav/
+ * .glitch/.neon-text) that carry hardcoded neon styling. Page-specific hardcoded accents remain
+ * as a later pass; this shifts the whole frame + controls to the clean baseline.
+ */
+
+html.theme-standard {
+    /* Clean web3 palette (neutral dark + restrained blue accent). */
+    --primary-color: #3b82f6;   /* clean blue accent */
+    --secondary-color: #6366f1;
+    --bg-color: #0f1115;        /* neutral dark surface, not pure black */
+    --panel-color: #171a21;
+    --text-color: #e6e8eb;      /* clean off-white */
+    --muted-color: #9aa4b2;
+    --border-color: #262b33;
+    --font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+html.theme-standard body {
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-family);
+}
+
+/* Kill the cyber-neon terminal glow on shared text chrome so it reads as a clean product. */
+html.theme-standard .neon-text,
+html.theme-standard .glitch {
+    color: var(--text-color);
+    text-shadow: none;
+}
+html.theme-standard .glitch::before,
+html.theme-standard .glitch::after {
+    content: none;
+}
+
+/* Controls: rounded, flat, modern — no neon borders or monospace caps. */
+html.theme-standard .cyber-button {
+    background: var(--primary-color);
+    color: #fff;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    text-shadow: none;
+    box-shadow: none;
+    letter-spacing: normal;
+    text-transform: none;
+    font-family: var(--font-family);
+}
+html.theme-standard .cyber-button:hover { background: #2f6fe0; }
+html.theme-standard .cyber-button.small { border-radius: 8px; }
+
+html.theme-standard .cyber-input {
+    background: var(--panel-color);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    font-family: var(--font-family);
+}
+
+/* Top navigation: clean product header instead of a neon command bar. */
+html.theme-standard .cyber-nav,
+html.theme-standard .navigation-wrapper {
+    background: #12141a;
+    border-bottom: 1px solid var(--border-color);
+}
+html.theme-standard .nav-item,
+html.theme-standard .nav-brand,
+html.theme-standard .sub-item {
+    letter-spacing: normal;
+    text-transform: none;
+    font-family: var(--font-family);
+}
+html.theme-standard .nav-item.active {
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--primary-color);
+    border-radius: 8px;
+    box-shadow: none;
+}
+
+/* Neon-glow neutralization (cross-tenant audit slice 8.118.55): hard-coded cyan
+   glows do not resolve through --primary-color, so flatten them for the clean
+   standard tenant. Advanced mode is untouched. Status greens (#0f0) stay
+   semantic and are intentionally not covered here. */
+html.theme-standard .nav-brand,
+html.theme-standard .nav-brand:hover,
+html.theme-standard .mobile-item.active {
+    text-shadow: none;
+}
+html.theme-standard .navigation-wrapper,
+html.theme-standard .cyber-nav {
+    box-shadow: none;
+}
+html.theme-standard .nav-item:hover {
+    box-shadow: none;
+    background: rgba(59, 130, 246, 0.12);
+    border-color: var(--primary-color);
+}
+html.theme-standard .sub-item:hover,
+html.theme-standard .sub-item.active {
+    background: rgba(59, 130, 246, 0.10);
+    border-color: var(--border-color);
+}
+html.theme-standard .wallet-card {
+    box-shadow: none;
+}
+html.theme-standard .wallet-card::before {
+    background: var(--primary-color);
+    animation: none;
+}
+
+/* Cross-tenant audit slice 8.118.56: DEX + Explorer cyan washes do not
+   resolve through --primary-color, so flatten them for the clean standard
+   tenant (both are standard-tier competitor-parity surfaces). Advanced mode
+   is untouched. Status greens (#0f0 balance) stay semantic. */
+html.theme-standard .dex-card {
+    box-shadow: none;
+}
+html.theme-standard .price-curve {
+    background: var(--panel-color);
+}
+html.theme-standard .stat-card {
+    background: var(--panel-color);
+}
+html.theme-standard .account-row:hover {
+    background: rgba(59, 130, 246, 0.12);
+}
+html.theme-standard .account-row.selected {
+    background: rgba(59, 130, 246, 0.15);
+    box-shadow: none;
+}
+
+/* Cross-tenant audit slice 8.118.57: Gallery badge + SystemStatus discovery
+   washes are inline styles, so they need an html.theme-standard override
+   with !important to beat the inline background (advanced mode untouched;
+   green chain-integrity panel rgba(0,255,0,0.04) stays semantic). */
+html.theme-standard .acc-badge {
+    background: rgba(59, 130, 246, 0.15) !important;
+}
+html.theme-standard .network-sync-panel.discovery-panel {
+    background: var(--panel-color) !important;
+}
+
+/* Cross-tenant audit slice 8.118.58: Wallet onboarding + active-row inline
+   cyan washes are inline styles on a standard-tier surface, so they need an
+   html.theme-standard override with !important (advanced mode untouched).
+   Green entropy text (#0f0) + magenta mash prompt (#ff0055) stay semantic.
+   Note: Wallet uses `account-row active`, not Explorer's `selected` — the
+   8.118.56 `.selected` override never covered it, so this closes that gap. */
+html.theme-standard .entropy-display {
+    box-shadow: none !important;
+}
+html.theme-standard .account-row.active {
+    background: rgba(59, 130, 246, 0.15) !important;
+    box-shadow: none !important;
+}
+
+/* Cross-tenant audit slice 8.118.59: StorageMarket archive-selector cyan
+   wash is an inline style, so it needs an html.theme-standard override
+   with !important (advanced mode untouched; border #111 stays neutral,
+   matching the discovery-panel 8.118.57 pattern). */
+html.theme-standard .archive-selector {
+    background: var(--panel-color) !important;
+}
+
+/* Cross-tenant audit slice 8.118.60: Manual (Help) sidebar active wash
+   is a standard-tier competitor-parity surface, so flatten the cyan wash
+   for the clean standard tenant (advanced mode untouched; text and
+   left-border already recolor via --primary-color; neutral hover wash
+   rgba(255,255,255,0.05) + #555/#888/#ccc chrome stays as-is). */
+html.theme-standard .sidebar-btn.active {
+    background: rgba(59, 130, 246, 0.15);
+}
+
+/* Cross-tenant audit slice 8.118.61: Gallery nft-card hover glow
+   is a cyan box-shadow that does not resolve through --primary-color,
+   so flatten it for the clean standard tenant (advanced mode untouched;
+   hover border already recolors via var(--primary-color) to the tenant
+   blue automatically; scan-line .visual-glitch gradient stays as-is). */
+html.theme-standard .nft-card:hover {
+    box-shadow: none;
+}
+
+/* Cross-tenant audit slice 8.118.62: Marketplace market-item hover glow
+   is a cyan box-shadow that does not resolve through --primary-color,
+   so flatten it for the clean standard tenant (advanced mode untouched;
+   hover border already recolors via var(--primary-color) to the tenant
+   blue automatically; purchased green border stays semantic). */
+html.theme-standard .market-item:hover {
+    box-shadow: none;
+}
+
+/* Cross-tenant audit slice 8.118.63: Mobile metric-card highlight glow
+   is a cyan box-shadow that does not resolve through --primary-color,
+   so flatten it for the clean standard tenant (advanced mode untouched;
+   highlight border + .value already recolor via var(--primary-color) to
+   the tenant blue automatically; status .online #00ff88 / .offline #ff0055
+   + start/stop button greens/reds stay semantic). */
+html.theme-standard .metric-card.highlight {
+    box-shadow: none;
+}
+
+/* Cross-tenant audit slice 8.118.64: Supernode node-status-panel glow
+   is a cyan box-shadow that does not resolve through --primary-color,
+   so flatten it for the clean standard tenant (advanced mode untouched;
+   panel border + node address already recolor via var(--primary-color)
+   to the tenant blue automatically; status .online #0f0 / .seeding #0f0
+   / .downloading #ffaa00 / .error #ff0055 stay semantic). */
+html.theme-standard .node-status-panel {
+    box-shadow: none;
+}
+
+/* Cross-tenant audit slice 8.118.65: Vault verify-action-btn hover glow
+   is a cyan wash + box-shadow that does not resolve through
+   --primary-color, so flatten it for the clean standard tenant
+   (advanced mode untouched; base border + text already recolor via
+   var(--primary-color) to the tenant blue automatically; .verified
+   #0f0 / .failed #f00 stay semantic). */
+html.theme-standard .verify-action-btn:hover:not(:disabled) {
+    background: rgba(59, 130, 246, 0.15);
+    box-shadow: none;
+}
+
+/* Cross-tenant audit slice 8.118.66: Wallet amount text-glow
+   is a white text-shadow that does not resolve through
+   --primary-color, so flatten it for the clean standard tenant
+   (advanced mode untouched; #fff amount color stays — flat white
+   on the neutral standard surface, no neon halo). */
+html.theme-standard .amount {
+    text-shadow: none;
+}
+
+/* Cross-tenant audit slice 8.118.67: SplashScreen boot-terminal + scanline
+   washes are hard-coded cyan that do not resolve through --primary-color,
+   and the splash shows before the mode gate so standard users see it.
+   Flatten both for the clean standard tenant (advanced mode untouched;
+   progress-bar-fill already recolors via var(--primary-color) to the
+   tenant blue automatically; .status-line #0f0 terminal green +
+   .version-tag #ff0055 stay semantic). */
+html.theme-standard .boot-terminal {
+    background: var(--panel-color);
+}
+html.theme-standard .scanline {
+    background: none;
+}

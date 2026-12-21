@@ -124,3 +124,13 @@ func VerifyCheckpointAgainstMajority(local Checkpoint, peers map[string]Checkpoi
 	ok := report.InSync && local.MerkleRoot == report.Majority.MerkleRoot
 	return ok, report
 }
+
+// DescribeChainIntegrity returns owner-readable status copy for the
+// chain-integrity track. Checkpoint / DetectDivergence /
+// VerifyCheckpointAgainstMajority are live as pure local comparisons over
+// already-maintained digests (no new consensus state); periodic
+// state-hash gossip wiring stays a future slice, so callers must not
+// present divergence alarms as network-wide yet.
+func DescribeChainIntegrity() string {
+	return "Chain integrity: local checkpoint + divergence detection live; periodic state-hash gossip wiring pending."
+}

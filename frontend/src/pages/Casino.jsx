@@ -120,7 +120,7 @@ export function Casino() {
                     </button>
                 </div>
 
-                <div className="status-display" title="Bet lifecycle: READY -> BROADCASTING (send block submitted) -> WAITING (casino daemon rolls) -> WON / LOUST.">
+                <div className="status-display" title="Bet lifecycle: READY -> BROADCASTING (send block submitted) -> WAITING (casino daemon rolls) -> WON / LOST.">
                     {status === 'READY' && <span className="ready">READY TO ROLL</span>}
                     {status === 'BETTING' && <span className="processing">BROADCASTING BET...</span>}
                     {status === 'WAITING_FOR_ROLL' && <span className="processing">WAITING FOR CASINO ROLL...</span>}

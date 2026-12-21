@@ -3,6 +3,7 @@ import { RhythmGame } from '../components/RhythmGame';
 import { LiveFeed } from '../components/LiveFeed';
 import { Leaderboard } from '../components/Leaderboard';
 import { Marketplace } from '../components/Marketplace';
+import { GuidedStepper } from '../components/GuidedStepper';
 import { submitProof, getBankroll, submitFHEOracle, getOracleAudits, SIGNALING_URL, PROVER_URL } from '../api';
 import { checkAndUnlock } from '../AchievementService';
 import { generateFHEKeys, encryptInt, decryptInt } from '../fheUtils';
@@ -61,11 +62,13 @@ export function Dashboard() {
     }, []);
 
     // Command Center Active Sub-Module Tab (Eliminates fragmentation).
-    // Deep-linkable via ?tab=<id> (e.g. /?tab=privacy) so support/docs links
+    // Deep-linkable via ?tab=<id> (e.g. /?tab=wallet) so support/docs links
     // can open the single-page console directly on the right module.
-    const COMMAND_TABS = ['arcade', 'defi', 'storage', 'network', 'casino', 'privacy', 'governance', 'manual'];
+    // `privacy` is kept as a legacy alias for old ?tab=privacy links.
+    const COMMAND_TABS = ['arcade', 'defi', 'storage', 'network', 'casino', 'wallet', 'governance', 'manual'];
     const [commandTab, setCommandTabState] = useState(() => {
         const requested = new URLSearchParams(window.location.search).get('tab');
+        if (requested === 'privacy') return 'wallet';
         return COMMAND_TABS.includes(requested) ? requested : 'arcade';
     });
     const setCommandTab = (tab) => {
@@ -325,9 +328,9 @@ export function Dashboard() {
                     🎰 CASINO & REWARDS
                 </button>
                 <button
-                    className={`cyber-button small ${commandTab === 'privacy' ? 'active' : 'secondary'}`}
-                    onClick={() => setCommandTab('privacy')}
-                    title="Switch to Privacy Vault: sovereign wallet, encrypted cloak vault, and NFT gallery"
+                    className={`cyber-button small ${commandTab === 'wallet' ? 'active' : 'secondary'}`}
+                    onClick={() => setCommandTab('wallet')}
+                    title="Switch to Wallet & Vault: sovereign wallet, encrypted cloak vault, and NFT gallery"
                 >
                     🔒 WALLET & VAULT
                 </button>
@@ -346,6 +349,10 @@ export function Dashboard() {
                     📖 MANUAL
                 </button>
             </div>
+
+            {/* Layout-variants slice 5: guided stepper. Returns null unless the
+                layout is `guided`, so command-driven/compact render byte-identically. */}
+            <GuidedStepper current={commandTab} onSelect={setCommandTab} />
 
             <div className="ui-layer">
                 {/* 1. ARCADE & MINT TAB */}
@@ -394,7 +401,7 @@ export function Dashboard() {
                                 {mintResult?.oracle && (
                                     <div style={{background: '#0a0a0a', border: '1px solid #0f0', padding: '0.75rem', margin: '0.75rem 0', textAlign: 'left', fontFamily: 'monospace', fontSize: '0.75rem'}}>
                                         <div style={{color: '#0f0', fontWeight: 'bold', marginBottom: '0.25rem'}}>AI ORACLE AUDIT VERIFIED:</div>
-                                        <div>CONFIDENCE: <span style={{color: '#0ff'}}>{(mintResult.oracle.confidenceScore * 100).toFixed(0)}%</span></div>
+                                        <div>CONFIDENCE: <span style={{color: 'var(--primary-color, #0ff)'}}>{(mintResult.oracle.confidenceScore * 100).toFixed(0)}%</span></div>
                                         <div>INPUT VARIANCE: <span style={{color: '#fff'}}>{mintResult.oracle.variance}</span> (threshold: &gt; 10.0)</div>
                                         <div>MEAN ABS DEV (MAD): <span style={{color: '#fff'}}>{mintResult.oracle.mad}</span> (threshold: &gt; 5.0)</div>
                                     </div>
@@ -413,16 +420,12 @@ export function Dashboard() {
 
                         <div className="arcade-auxiliary-grid" style={{marginTop: '2rem', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem', width: '100%'}}>
                             <div className="dashboard-section-card" style={{background: '#050505', border: '1px solid #222', padding: '1rem', borderRadius: '4px'}}>
-                                <h3 style={{color: '#0ff', marginTop: 0, borderBottom: '1px solid #222', paddingBottom: '0.5rem'}}>HALL OF FAME</h3>
-                                <Leaderboard mintStatus={mintStatus} />
-                            </div>
-                            <div className="dashboard-section-card" style={{background: '#050505', border: '1px solid #222', padding: '1rem', borderRadius: '4px'}}>
-                                <h3 style={{color: '#0ff', marginTop: 0, borderBottom: '1px solid #222', paddingBottom: '0.5rem'}}>SPoRA STORAGE MARKET</h3>
+                                <h3 style={{color: 'var(--primary-color, #0ff)', marginTop: 0, borderBottom: '1px solid #222', paddingBottom: '0.5rem'}}>MARKETPLACE</h3>
                                 <Marketplace />
                             </div>
                             <div className="dashboard-section-card" style={{background: '#050505', border: '1px solid #222', padding: '1rem', borderRadius: '4px'}}>
                                 <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #222', paddingBottom: '0.5rem'}}>
-                                    <h3 style={{color: '#0ff', margin: 0}}>AI ORACLE SECURITY FEED</h3>
+                                    <h3 style={{color: 'var(--primary-color, #0ff)', margin: 0}}>AI ORACLE SECURITY FEED</h3>
                                     <div style={{display: 'flex', alignItems: 'center', gap: '0.5rem'}}>
                                         {oracleAudits.some(a => !a.verified) && (
                                             <span className="anomaly-alert-badge" style={{background: 'rgba(255, 0, 85, 0.2)', border: '1px solid #ff0055', color: '#ff0055', padding: '0.1rem 0.4rem', borderRadius: '3px', fontSize: '0.65rem', fontWeight: 'bold'}} title="Synthetic / Bot Anomaly Detected in Recent Stream">
@@ -439,7 +442,7 @@ export function Dashboard() {
                                         <div style={{flex: 1, background: '#0a0a0a', padding: '0.4rem 0.6rem', borderRadius: '4px', border: '1px solid #1a1a1a'}}>
                                             <div style={{display: 'flex', justifyContent: 'space-between', color: '#888', marginBottom: '2px'}}>
                                                 <span>ENTROPY (H)</span>
-                                                <span style={{color: '#0ff'}}>{oracleAudits[0]?.entropy?.toFixed(2) || '0.00'}</span>
+                                                <span style={{color: 'var(--primary-color, #0ff)'}}>{oracleAudits[0]?.entropy?.toFixed(2) || '0.00'}</span>
                                             </div>
                                             <svg className="sparkline-entropy" width="100%" height="24" viewBox="0 0 100 24" preserveAspectRatio="none">
                                                 {(() => {
@@ -454,7 +457,7 @@ export function Dashboard() {
                                                     return (
                                                         <>
                                                             <line x1="0" y1="17" x2="100" y2="17" stroke="#ff0055" strokeWidth="0.5" strokeDasharray="2,2" />
-                                                            <polyline fill="none" stroke="#00ffff" strokeWidth="1.5" points={points} />
+                                                            <polyline fill="none" stroke="var(--primary-color, #0ff)" strokeWidth="1.5" points={points} />
                                                         </>
                                                     );
                                                 })()}
@@ -507,9 +510,9 @@ export function Dashboard() {
                                                     <span style={{color: '#aaa'}}>{audit.address?.slice(0, 10)}...</span>
                                                 </div>
                                                 <div style={{textAlign: 'right', color: '#555'}}>
-                                                    <span style={{color: '#0ff'}}>H: {audit.entropy?.toFixed(1) || '0.0'}</span>
+                                                    <span style={{color: 'var(--primary-color, #0ff)'}}>H: {audit.entropy?.toFixed(1) || '0.0'}</span>
                                                     <span style={{marginLeft: '6px', color: '#888'}}>{(audit.confidenceScore * 100).toFixed(0)}%</span>
-                                                    <span style={{marginLeft: '6px', color: '#0ff', fontSize: '0.65rem'}}>🔍</span>
+                                                    <span style={{marginLeft: '6px', color: 'var(--primary-color, #0ff)', fontSize: '0.65rem'}}>🔍</span>
                                                 </div>
                                             </div>
                                         ))
@@ -518,15 +521,12 @@ export function Dashboard() {
                             </div>
                         </div>
 
-                        <div style={{marginTop: '1.5rem', width: '100%'}}>
-                            <LiveFeed />
-                        </div>
                     </>
                 )}
 
                 {/* 2. DEFI & EXCHANGE TAB */}
                 {commandTab === 'defi' && (
-                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: '#0ff'}}>LOADING DEFI MODULE...</div>}>
+                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: 'var(--primary-color, #0ff)'}}>LOADING DEFI MODULE...</div>}>
                         <div className="consolidated-tab-content" style={{width: '100%'}}>
                             <div style={{display: 'flex', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid #222', paddingBottom: '1rem'}}>
                                 <Link to="/dex" className="cyber-button small" title="Open full DEX page">FULLSCREEN ORDERBOOK &rarr;</Link>
@@ -538,38 +538,36 @@ export function Dashboard() {
                             <div style={{marginTop: '2.5rem'}} title="Atomic HTLC swaps embedded from /swap"><Swap /></div>
                             <div style={{marginTop: '2.5rem'}} title="Proof-of-Stake staking embedded from /staking"><Staking /></div>
                             <div style={{marginTop: '2.5rem'}} title="MultiSig shared vault embedded from /multisig"><MultiSig /></div>
-                            <div style={{marginTop: '2.5rem'}} title="Storage market embedded from /market"><StorageMarket /></div>
                         </div>
                     </Suspense>
                 )}
 
                 {/* 3. STORAGE NETWORK TAB */}
                 {commandTab === 'storage' && (
-                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: '#0ff'}}>LOADING STORAGE ENGINE...</div>}>
+                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: 'var(--primary-color, #0ff)'}}>LOADING STORAGE ENGINE...</div>}>
                         <div className="consolidated-tab-content" style={{width: '100%'}}>
                             <div style={{display: 'flex', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid #222', paddingBottom: '1rem'}}>
-                                <Link to="/supernode" className="cyber-button small">FULL SUPERNODE &rarr;</Link>
-                                <Link to="/market" className="cyber-button small">STORAGE MARKETPLACE &rarr;</Link>
-                                <Link to="/vault" className="cyber-button small">ENCRYPTED CLOAK VAULT &rarr;</Link>
+                                <Link to="/supernode" className="cyber-button small" title="Open the supernode fullscreen">FULL SUPERNODE &rarr;</Link>
+                                <Link to="/market" className="cyber-button small" title="Open the storage marketplace fullscreen">STORAGE MARKETPLACE &rarr;</Link>
                             </div>
                             <Supernode />
                             <div style={{marginTop: '2.5rem'}} title="Storage market embedded from /market"><StorageMarket /></div>
-                            <div style={{marginTop: '2.5rem'}} title="Encrypted cloak vault embedded from /vault"><Vault /></div>
                         </div>
                     </Suspense>
                 )}
 
                 {/* 4. NODE & NETWORK TAB */}
                 {commandTab === 'network' && (
-                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: '#0ff'}}>LOADING NETWORK TOPOLOGY...</div>}>
+                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: 'var(--primary-color, #0ff)'}}>LOADING NETWORK TOPOLOGY...</div>}>
                         <div className="consolidated-tab-content" style={{width: '100%'}}>
                             <div style={{display: 'flex', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid #222', paddingBottom: '1rem'}}>
-                                <Link to="/system" className="cyber-button small">SYSTEM STATUS &rarr;</Link>
-                                <Link to="/explorer" className="cyber-button small">DAG EXPLORER &rarr;</Link>
-                                <Link to="/mobile" className="cyber-button small">MOBILE MINING SDK &rarr;</Link>
+                                <Link to="/system" className="cyber-button small" title="Open the system status fullscreen">SYSTEM STATUS &rarr;</Link>
+                                <Link to="/explorer" className="cyber-button small" title="Open the DAG explorer fullscreen">DAG EXPLORER &rarr;</Link>
+                                <Link to="/mobile" className="cyber-button small" title="Open mobile vitality mining fullscreen">MOBILE MINING SDK &rarr;</Link>
                             </div>
                             <SystemStatus />
                             <div style={{marginTop: '2.5rem'}} title="DAG explorer embedded from /explorer"><Explorer /></div>
+                            <div style={{marginTop: '2.5rem'}} title="Live block feed embedded from lattice heartbeat"><LiveFeed /></div>
                             <div style={{marginTop: '2.5rem'}} title="Mobile vitality mining embedded from /mobile"><Mobile /></div>
                         </div>
                     </Suspense>
@@ -577,13 +575,17 @@ export function Dashboard() {
 
                 {/* 5. CASINO & REWARDS TAB */}
                 {commandTab === 'casino' && (
-                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: '#0ff'}}>LOADING ARCADE CASINO...</div>}>
+                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: 'var(--primary-color, #0ff)'}}>LOADING CASINO & REWARDS...</div>}>
                         <div className="consolidated-tab-content" style={{width: '100%'}}>
                             <div style={{display: 'flex', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid #222', paddingBottom: '1rem'}}>
-                                <Link to="/casino" className="cyber-button small">FULLSCREEN CASINO &rarr;</Link>
-                                <Link to="/trophies" className="cyber-button small">ALL TROPHIES &rarr;</Link>
+                                <Link to="/casino" className="cyber-button small" title="Open the casino fullscreen">FULLSCREEN CASINO &rarr;</Link>
+                                <Link to="/trophies" className="cyber-button small" title="Open all trophies fullscreen">ALL TROPHIES &rarr;</Link>
                             </div>
                             <Casino />
+                            <div className="dashboard-section-card" style={{marginTop: '2rem', background: '#050505', border: '1px solid #222', padding: '1rem', borderRadius: '4px'}}>
+                                <h3 style={{color: 'var(--primary-color, #0ff)', marginTop: 0, borderBottom: '1px solid #222', paddingBottom: '0.5rem'}}>HALL OF FAME</h3>
+                                <Leaderboard mintStatus={mintStatus} />
+                            </div>
                             <div style={{marginTop: '2rem'}}>
                                 <Trophies />
                             </div>
@@ -592,8 +594,8 @@ export function Dashboard() {
                 )}
 
                 {/* 6. WALLET & VAULT TAB */}
-                {commandTab === 'privacy' && (
-                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: '#0ff'}}>LOADING PRIVACY VAULT...</div>}>
+                {commandTab === 'wallet' && (
+                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: 'var(--primary-color, #0ff)'}}>LOADING WALLET & VAULT...</div>}>
                         <div className="consolidated-tab-content" style={{width: '100%'}}>
                             <div style={{display: 'flex', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid #222', paddingBottom: '1rem', flexWrap: 'wrap'}}>
                                 <Link to="/wallet" className="cyber-button small" title="Open the sovereign wallet fullscreen">FULL WALLET &rarr;</Link>
@@ -609,7 +611,7 @@ export function Dashboard() {
 
                 {/* 7. GOVERNANCE TAB */}
                 {commandTab === 'governance' && (
-                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: '#0ff'}}>LOADING GOVERNANCE...</div>}>
+                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: 'var(--primary-color, #0ff)'}}>LOADING GOVERNANCE...</div>}>
                         <div className="consolidated-tab-content" style={{width: '100%'}}>
                             <div style={{display: 'flex', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid #222', paddingBottom: '1rem'}}>
                                 <Link to="/governance" className="cyber-button small" title="Open Lattice Governance fullscreen">FULL GOVERNANCE &rarr;</Link>
@@ -621,7 +623,7 @@ export function Dashboard() {
 
                 {/* 8. PROTOCOL MANUAL TAB */}
                 {commandTab === 'manual' && (
-                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: '#0ff'}}>LOADING PROTOCOL MANUAL...</div>}>
+                    <Suspense fallback={<div className="tab-loading" style={{padding: '3rem', color: 'var(--primary-color, #0ff)'}}>LOADING PROTOCOL MANUAL...</div>}>
                         <div className="consolidated-tab-content" style={{width: '100%'}}>
                             <div style={{display: 'flex', gap: '1rem', marginBottom: '1.5rem', borderBottom: '1px solid #222', paddingBottom: '1rem'}}>
                                 <Link to="/manual" className="cyber-button small" title="Open the protocol manual fullscreen">FULLSCREEN MANUAL &rarr;</Link>
@@ -635,9 +637,9 @@ export function Dashboard() {
             {/* AI Oracle Telemetry & Audit Inspector Modal */}
             {selectedAudit && (
                 <div className="modal-overlay" style={{position: 'fixed', inset: 0, backgroundColor: 'rgba(0,0,0,0.85)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000}}>
-                    <div className="modal-content" style={{background: '#0a0a0a', border: '1px solid #0ff', padding: '2rem', maxWidth: '550px', width: '90%', borderRadius: '6px', fontFamily: 'monospace'}}>
+                    <div className="modal-content" style={{background: '#0a0a0a', border: '1px solid var(--primary-color, #0ff)', padding: '2rem', maxWidth: '550px', width: '90%', borderRadius: '6px', fontFamily: 'monospace'}}>
                         <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #333', paddingBottom: '0.8rem', marginBottom: '1.2rem'}}>
-                            <h3 style={{margin: 0, color: '#0ff', fontSize: '1.1rem'}}>AI ORACLE AUDIT INSPECTOR</h3>
+                            <h3 style={{margin: 0, color: 'var(--primary-color, #0ff)', fontSize: '1.1rem'}}>AI ORACLE AUDIT INSPECTOR</h3>
                             <button className="cyber-button small" title="Close the AI Oracle audit inspector" onClick={() => setSelectedAudit(null)} style={{padding: '0.2rem 0.6rem'}}>✕</button>
                         </div>
 
@@ -650,7 +652,7 @@ export function Dashboard() {
                             </div>
                             <div style={{background: '#111', padding: '0.8rem', borderRadius: '4px'}}>
                                 <div style={{color: '#888', fontSize: '0.75rem'}}>CONFIDENCE RATING</div>
-                                <div style={{color: '#0ff', fontWeight: 'bold', fontSize: '1.1rem', marginTop: '0.2rem'}}>
+                                <div style={{color: 'var(--primary-color, #0ff)', fontWeight: 'bold', fontSize: '1.1rem', marginTop: '0.2rem'}}>
                                     {((selectedAudit.confidenceScore || 0) * 100).toFixed(1)}%
                                 </div>
                             </div>
@@ -663,7 +665,7 @@ export function Dashboard() {
                             <div><strong style={{color: '#888'}}>TIMESTAMP:</strong> {selectedAudit.timestamp}</div>
                         </div>
 
-                        <h4 style={{color: '#0ff', fontSize: '0.85rem', marginBottom: '0.5rem'}}>BIOMETRIC & TIMING DELTA METRICS</h4>
+                        <h4 style={{color: 'var(--primary-color, #0ff)', fontSize: '0.85rem', marginBottom: '0.5rem'}}>BIOMETRIC & TIMING DELTA METRICS</h4>
                         <div style={{background: '#111', padding: '1rem', borderRadius: '4px', fontSize: '0.8rem', marginBottom: '1.5rem', display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '0.5rem', textAlign: 'center'}}>
                             <div>
                                 <div style={{color: '#666', fontSize: '0.65rem'}}>VARIANCE (&ge; 10.0)</div>

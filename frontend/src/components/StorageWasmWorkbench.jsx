@@ -562,7 +562,7 @@ export function StorageWasmWorkbench() {
 
     return (
         <div style={{ marginTop: '2rem', padding: '1.5rem', background: 'rgba(0,0,0,0.65)', border: '1px solid #333' }}>
-            <h2 style={{ color: '#0ff', marginTop: 0 }}>BROWSER STORAGE KERNEL (GO WASM)</h2>
+            <h2 style={{ color: 'var(--primary-color, #0ff)', marginTop: 0 }}>BROWSER STORAGE KERNEL (GO WASM)</h2>
             <p style={{ color: '#888', lineHeight: 1.6 }}>
                 This workbench runs the Go Bobtorrent storage kernel directly in the browser. It encrypts files, erasure-codes them,
                 publishes shards to the Go supernode registry, and can now restore a published file by loading the manifest back into the browser.
@@ -579,6 +579,7 @@ export function StorageWasmWorkbench() {
                     onChange={(e) => setFile(e.target.files?.[0] || null)}
                     className="cyber-input"
                     style={{ flex: 1, minWidth: '280px' }}
+                    title="Select a local file to encrypt and shard in your browser with the Go WASM storage kernel"
                 />
                 <button className="cyber-button" title="Encrypt and shard this file locally with the Go WASM storage kernel" onClick={handlePrepare} disabled={processing || runtimeStatus !== 'ready'}>
                     {processing ? 'PROCESSING...' : 'PREPARE FILE'}
@@ -589,7 +590,7 @@ export function StorageWasmWorkbench() {
             </div>
 
             {publishState && (
-                <div style={{ marginBottom: '1rem', color: '#0ff', fontSize: '0.9rem' }}>{publishState}</div>
+                <div style={{ marginBottom: '1rem', color: 'var(--primary-color, #0ff)', fontSize: '0.9rem' }}>{publishState}</div>
             )}
 
             {file && (
@@ -664,12 +665,12 @@ export function StorageWasmWorkbench() {
                                 LOCATOR: <code style={{ color: '#fff' }}>{publishedResult.locator}</code>
                             </div>
                             <div style={{ color: '#bbb', fontSize: '0.9rem', marginBottom: '0.75rem' }}>
-                                MANIFEST URL: <a href={publishedResult.manifestUrl} target="_blank" rel="noreferrer" style={{ color: '#0ff' }}>{publishedResult.manifestUrl}</a>
+                                MANIFEST URL: <a href={publishedResult.manifestUrl} target="_blank" rel="noreferrer" style={{ color: 'var(--primary-color, #0ff)' }}>{publishedResult.manifestUrl}</a>
                             </div>
                             <button className="cyber-button small" title="Anchor this manifest on the Go lattice with a signed publish_manifest block" onClick={handleAnchorManifest} disabled={anchoring}>
                                 {anchoring ? 'ANCHORING...' : 'ANCHOR ON GO LATTICE'}
                             </button>
-                            {anchorState && <div style={{ color: '#0ff', marginTop: '0.75rem', fontSize: '0.9rem' }}>{anchorState}</div>}
+                            {anchorState && <div style={{ color: 'var(--primary-color, #0ff)', marginTop: '0.75rem', fontSize: '0.9rem' }}>{anchorState}</div>}
                         </div>
                     )}
 
@@ -680,14 +681,14 @@ export function StorageWasmWorkbench() {
                                 ANCHOR BLOCK: <code style={{ color: '#fff' }}>{anchoredResult.hash}</code>
                             </div>
                             <div style={{ color: '#bbb', fontSize: '0.9rem' }}>
-                                MANIFEST ID: <code style={{ color: '#0ff' }}>{anchoredResult.manifestId}</code>
+                                MANIFEST ID: <code style={{ color: 'var(--primary-color, #0ff)' }}>{anchoredResult.manifestId}</code>
                             </div>
                         </div>
                     )}
 
                     <div style={{ marginTop: '1rem', padding: '1rem', background: '#0b0b0b', border: '1px solid #1e1e1e' }}>
                         <div style={{ color: '#888', marginBottom: '0.5rem' }}>ENCRYPTED BLOB HASH</div>
-                        <code style={{ color: '#0ff', wordBreak: 'break-all' }}>{manifest.encryption.ciphertextHash}</code>
+                        <code style={{ color: 'var(--primary-color, #0ff)', wordBreak: 'break-all' }}>{manifest.encryption.ciphertextHash}</code>
                     </div>
 
                     <div style={{ marginTop: '1rem' }}>
@@ -696,7 +697,7 @@ export function StorageWasmWorkbench() {
                             <div key={shard.index} style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.45rem 0', borderBottom: '1px solid #151515', fontFamily: 'monospace', fontSize: '0.85rem' }}>
                                 <span style={{ color: '#fff' }}>#{shard.index}</span>
                                 <span style={{ color: '#888', flex: 1 }}>{shard.hash.slice(0, 28)}...</span>
-                                <span style={{ color: '#0ff' }}>{shard.size} bytes</span>
+                                <span style={{ color: 'var(--primary-color, #0ff)' }}>{shard.size} bytes</span>
                             </div>
                         ))}
                     </div>
@@ -742,21 +743,21 @@ export function StorageWasmWorkbench() {
                     </div>
                 </div>
 
-                {restoreState && <div style={{ marginBottom: '1rem', color: '#0ff', fontSize: '0.9rem' }}>{restoreState}</div>}
+                {restoreState && <div style={{ marginBottom: '1rem', color: 'var(--primary-color, #0ff)', fontSize: '0.9rem' }}>{restoreState}</div>}
 
                 {loadedManifest && (
                     <div style={{ marginTop: '1rem', padding: '1rem', background: '#0b0b0b', border: '1px solid #1e1e1e' }}>
                         <div style={{ color: '#fff', fontWeight: 700, marginBottom: '0.75rem' }}>LOADED MANIFEST</div>
                         <div style={{ color: '#bbb', marginBottom: '0.35rem' }}>NAME: <span style={{ color: '#fff' }}>{loadedManifest.source?.name}</span></div>
                         <div style={{ color: '#bbb', marginBottom: '0.35rem' }}>SIZE: <span style={{ color: '#fff' }}>{loadedManifest.source?.size} bytes</span></div>
-                        <div style={{ color: '#bbb', marginBottom: '0.35rem' }}>LOCATOR: <code style={{ color: '#0ff' }}>{loadedManifest.locator || `bobtorrent://manifest/${loadedManifest.manifestId}`}</code></div>
+                        <div style={{ color: '#bbb', marginBottom: '0.35rem' }}>LOCATOR: <code style={{ color: 'var(--primary-color, #0ff)' }}>{loadedManifest.locator || `bobtorrent://manifest/${loadedManifest.manifestId}`}</code></div>
                         <div style={{ marginTop: '1rem' }}>
                             <div style={{ color: '#888', marginBottom: '0.5rem' }}>PUBLISHED SHARDS</div>
                             {loadedShardPreview.map(shard => (
                                 <div key={shard.index} style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.45rem 0', borderBottom: '1px solid #151515', fontFamily: 'monospace', fontSize: '0.85rem' }}>
                                     <span style={{ color: '#fff' }}>#{shard.index}</span>
                                     <span style={{ color: '#888', flex: 1 }}>{shard.hash.slice(0, 28)}...</span>
-                                    <span style={{ color: '#0ff' }}>{shard.size} bytes</span>
+                                    <span style={{ color: 'var(--primary-color, #0ff)' }}>{shard.size} bytes</span>
                                 </div>
                             ))}
                         </div>
@@ -817,7 +818,7 @@ export function StorageWasmWorkbench() {
                         </div>
                         <div style={{ color: '#bbb', fontSize: '0.9rem', marginBottom: '0.35rem' }}>FILENAME: <span style={{ color: '#fff' }}>{restoredInfo.filename}</span></div>
                         <div style={{ color: '#bbb', fontSize: '0.9rem', marginBottom: '0.35rem' }}>SIZE: <span style={{ color: '#fff' }}>{restoredInfo.size} bytes</span></div>
-                        <div style={{ color: '#bbb', fontSize: '0.9rem' }}>RESTORED SHA-256: <code style={{ color: '#0ff' }}>{restoredInfo.hash}</code></div>
+                        <div style={{ color: '#bbb', fontSize: '0.9rem' }}>RESTORED SHA-256: <code style={{ color: 'var(--primary-color, #0ff)' }}>{restoredInfo.hash}</code></div>
                     </div>
                 )}
 

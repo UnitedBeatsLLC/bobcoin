@@ -4,7 +4,12 @@ package main
 // The divergence functions are pure over Checkpoint maps, so we test them directly and drive
 // Checkpoint() by setting the lattice digests (the same fields the real chain maintains).
 
-import "testing"
+import (
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+)
 
 // TestChainIntegrity_Checkpoint: Checkpoint() snapshots the lattice digests and block count.
 func TestChainIntegrity_Checkpoint(t *testing.T) {
@@ -92,5 +97,120 @@ func TestChainIntegrity_LightClientRejectsDivergence(t *testing.T) {
 	}
 	if report.InSync {
 		t.Fatalf("forked light client should be reported out of sync")
+	}
+}
+
+// TestChainIntegrity_StatusNamesLiveVsPending: the `/status` surface reports
+// the chain-integrity seam additively — the existing digests survive and the
+// new integrity copy equals DescribeChainIntegrity (same additive pattern as
+// the SP1 status seam). No gossip, wire, or peer behavior is exercised here.
+func TestChainIntegrity_StatusNamesLiveVsPending(t *testing.T) {
+	rec := httptest.NewRecorder()
+	handleStatus(rec, httptest.NewRequest(http.MethodGet, "/status", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200 from /status, got %d", rec.Code)
+	}
+	var body map[string]interface{}
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatalf("failed to decode status: %v", err)
+	}
+	if body["integrity"] != DescribeChainIntegrity() {
+		t.Fatalf("status integrity copy must equal DescribeChainIntegrity, got %v vs %q", body["integrity"], DescribeChainIntegrity())
+	}
+	if body["status"] != "online" {
+		t.Fatalf("existing status field must survive the seam, got %v", body)
+	}
+	if _, ok := body["stateHash"].(string); !ok {
+		t.Fatalf("existing stateHash field must survive the seam, got %v", body)
+	}
+}
+
+// TestChainIntegrity_DescribeStatesLiveVsPending: the status copy names the
+// live local comparison track and the pending gossip wiring (same pattern as
+// DescribeProvingPath / DescribeSeedingTransports).
+func TestChainIntegrity_DescribeStatesLiveVsPending(t *testing.T) {
+	desc := DescribeChainIntegrity()
+	for _, want := range []string{"local checkpoint", "divergence detection live", "gossip", "pending"} {
+		found := false
+		for i := 0; i+len(want) <= len(desc); i++ {
+			if desc[i:i+len(want)] == want {
+				found = true
+				break
+			}
+		}
+		if !found {
+			t.Fatalf("description must contain %q, got: %q", want, desc)
+		}
+	}
+}
+
+// TestChainIntegrity_StatusReportsCheckpointSnapshot: `/status` carries an
+// additive inline checkpoint snapshot built from the same live digests as the
+// top-level fields (no gossip exercised here).
+func TestChainIntegrity_StatusReportsCheckpointSnapshot(t *testing.T) {
+	rec := httptest.NewRecorder()
+	handleStatus(rec, httptest.NewRequest(http.MethodGet, "/status", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200 from /status, got %d", rec.Code)
+	}
+	var body map[string]interface{}
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatalf("failed to decode status: %v", err)
+	}
+	cp, ok := body["checkpoint"].(map[string]interface{})
+	if !ok {
+		t.Fatalf("status must carry an additive checkpoint snapshot, got %v", body)
+	}
+	if cp["stateHash"] != body["stateHash"] {
+		t.Fatalf("checkpoint stateHash must match top-level stateHash, got %v vs %v", cp["stateHash"], body["stateHash"])
+	}
+	if cp["merkleRoot"] != body["merkleRoot"] {
+		t.Fatalf("checkpoint merkleRoot must match top-level merkleRoot, got %v vs %v", cp["merkleRoot"], body["merkleRoot"])
+	}
+	if _, ok := cp["height"].(float64); !ok {
+		t.Fatalf("checkpoint must carry a height, got %v", cp)
+	}
+	if _, ok := cp["timestamp"].(float64); !ok {
+		t.Fatalf("checkpoint must carry a timestamp, got %v", cp)
+	}
+}
+
+// TestChainIntegrity_StatusReportsSelfCheck: `/status` carries an additive
+// single-node self-compare (DetectDivergence with no peers): inSync is true
+// and agreed/total are 1 by construction, with a note pointing at POST
+// /integrity for the network-majority verdict. No gossip exercised here.
+func TestChainIntegrity_StatusReportsSelfCheck(t *testing.T) {
+	rec := httptest.NewRecorder()
+	handleStatus(rec, httptest.NewRequest(http.MethodGet, "/status", nil))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200 from /status, got %d", rec.Code)
+	}
+	var body map[string]interface{}
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatalf("failed to decode status: %v", err)
+	}
+	check, ok := body["integrityCheck"].(map[string]interface{})
+	if !ok {
+		t.Fatalf("status must carry an additive integrityCheck self-compare, got %v", body)
+	}
+	if check["inSync"] != true {
+		t.Fatalf("single-node self-compare must be in sync, got %v", check)
+	}
+	if check["agreed"] != float64(1) || check["total"] != float64(1) {
+		t.Fatalf("self-compare agreed/total must be 1 by construction, got %v", check)
+	}
+	note, ok := check["note"].(string)
+	if !ok {
+		t.Fatalf("self-compare must carry a note, got %v", check)
+	}
+	found := false
+	for i := 0; i+len("/integrity") <= len(note); i++ {
+		if note[i:i+len("/integrity")] == "/integrity" {
+			found = true
+			break
+		}
+	}
+	if !found {
+		t.Fatalf("self-compare note must point at POST /integrity, got: %q", note)
 	}
 }

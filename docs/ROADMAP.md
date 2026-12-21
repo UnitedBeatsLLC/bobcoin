@@ -45,7 +45,7 @@
 
 ## Phase V: Network Expansion (Completed)
 - [x] **Gossip Mesh Optimization**: Implement adaptive gossip intervals and peer scoring based on verified block relay latency.
-- [x] **Native Rust SP1 Verification**: Fully integrate the `cargo-prove` toolchain into the production build pipeline for non-simulated ZK proving via Client-Side WASM.
+- [x] **Native Rust SP1 Verification (client-side WASM path only)**: Client-Side WASM proving path integrated; native `cargo-prove` production pipeline stays OPEN per root `ROADMAP.md`/`TODO.md` (toolchain blocked, owner decision pending) — this docs/ROADMAP line must not be read as closing the native pipeline.
 - [x] **Vitality Mining Gateway**: Complete proxy routing for `/sdk/v1/vitality` physical mining payloads to trigger mobile PoW integration.
 
 ## Phase VI: Autonomous Agents (Completed)

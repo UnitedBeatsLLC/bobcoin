@@ -1,3 +1,7 @@
+/* White-label note: accent chrome consumes the central tokens from
+   frontend/src/index.css (:root --primary-color etc.). A themed tenant
+   overrides those :root vars only — no per-page fork. Fallbacks keep the
+   default cyber theme when tokens are absent. */
 .multisig-container {
     padding: 2rem;
     max-width: 1200px;
@@ -25,7 +29,7 @@
 }
 
 .vault-list h2 {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     font-size: 1rem;
     letter-spacing: 2px;
     margin-bottom: 2rem;
@@ -47,7 +51,7 @@
 }
 
 .vault-addr {
-    color: #0ff;
+    color: var(--primary-color, #0ff);
     font-family: monospace;
 }
 

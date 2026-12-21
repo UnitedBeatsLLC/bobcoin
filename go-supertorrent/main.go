@@ -462,7 +462,11 @@ func (s *SuperTorrentService) handleStatus(w http.ResponseWriter, r *http.Reques
 }
 
 func (s *SuperTorrentService) writeServiceStatus(w http.ResponseWriter) {
-	writeJSON(w, http.StatusOK, map[string]interface{}{"status": "online", "service": "Go SuperTorrent control plane", "version": "0.3.0-go", "wallet": s.wallet.PublicKey})
+	// IDEAS #13 slice 5: report the live seeding seam. Additive-only —
+	// ActiveSeeder() still serves the WebRTC bridge, so the supernode seeds
+	// exactly as before and the BT-wire track stays behind IsBTWireEnabled().
+	active := ActiveSeeder()
+	writeJSON(w, http.StatusOK, map[string]interface{}{"status": "online", "service": "Go SuperTorrent control plane", "version": "0.3.0-go", "wallet": s.wallet.PublicKey, "seedingTransport": active.TransportKind(), "seeding": DescribeSeedingTransports()})
 }
 
 func (s *SuperTorrentService) handleMatchmakingWebSocket(w http.ResponseWriter, r *http.Request) {
