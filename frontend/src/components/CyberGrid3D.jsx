@@ -22,7 +22,6 @@ function LatticeNode({ position, color, label, isLocal }) {
                 position={[0, 0.4, 0]}
                 fontSize={0.15}
                 color={color}
-                font="/fonts/Inter-Bold.woff" // Fallback to system
             >
                 {label}
             </Text>

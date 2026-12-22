@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { getTransactions, getLatticePending, getLatticeFrontier, submitLatticeBlock, getSporaProof, LATTICE_URL, getLatticeChain } from '../api';
-import { generateKeypair, encryptMemo, decryptMemo, deriveKeypair, generateStealthAddress } from '../cryptoUtils';
+import { generateKeypair, encryptMemo, decryptMemo, deriveKeypair, generateStealthAddress, isValidKeypairShape } from '../cryptoUtils';
 import { checkAndUnlock } from '../AchievementService';
 import { Block } from '../Block';
 import { SignConfirmModal } from '../components/SignConfirmModal';
@@ -49,8 +49,13 @@ export function Wallet() {
             if (parsed.ciphertext) {
                 setVaultData(parsed);
                 setIsLocked(true);
-            } else {
+            } else if (isValidKeypairShape(parsed)) {
                 setKeypair(parsed);
+            } else {
+                // Truthy-but-wrong stored shape (empty {} or legacy schema without a
+                // publicKey) used to crash the render on keypair.publicKey.slice.
+                // Fall back to onboarding, same as a missing wallet.
+                setIsGenerating(true);
             }
         } catch (e) {
             setIsGenerating(true);
@@ -61,6 +66,10 @@ export function Wallet() {
         try {
             const { decryptVault } = await import('../cryptoUtils');
             const plainKeys = await decryptVault(vaultData, password);
+            if (!isValidKeypairShape(plainKeys)) {
+                alert("Vault unlocked but its contents are not a valid keypair. Re-run onboarding to create a fresh wallet.");
+                return;
+            }
             setKeypair(plainKeys);
             setIsLocked(false);
             setPassword('');

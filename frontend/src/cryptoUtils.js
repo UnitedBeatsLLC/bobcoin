@@ -6,7 +6,7 @@ import bs58 from 'bs58';
 // from one source of truth (verified by the package's golden-vector test). Re-exported here
 // so existing web imports are unchanged; the browser-only vault (encryptVault/decryptVault)
 // and TweetNaCl helpers below remain local.
-export { generateMnemonic, deriveKeypair, generateKeypair } from '@bobcoin/core';
+export { generateMnemonic, deriveKeypair, generateKeypair, isValidKeypairShape } from '@bobcoin/core';
 
 
 /**

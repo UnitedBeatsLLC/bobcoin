@@ -141,8 +141,10 @@ func writeJSON(w http.ResponseWriter, code int, v any) {
 // "*" for a credentialed/evaluating endpoint.
 func cors(next http.Handler) http.Handler {
 	allowed := map[string]bool{
-		"http://localhost:5173": true, // Vite dev frontend
+		"http://localhost:5173": true,  // Vite dev frontend
 		"http://127.0.0.1:5173": true,
+		"http://localhost:4173": true,  // Vite preview / production frontend (DEPLOY.md)
+		"http://127.0.0.1:4173": true,
 		"http://localhost:4000": true, // Node engine
 		"http://localhost:4001": true, // Go-Lattice
 		"http://localhost:3001": true, // Go game server

@@ -61,3 +61,16 @@ export async function generateKeypair() {
     const mnemonic = generateMnemonic();
     return await deriveKeypair(mnemonic);
 }
+
+/**
+ * Validate an untrusted stored-wallet shape before the UI treats it as a live keypair.
+ *
+ * A truthy-but-wrong object (empty `{}`, a legacy schema without `publicKey`) used to pass
+ * straight into `setKeypair` and crash the Wallet render on `keypair.publicKey.slice`. The
+ * public key is the load-bearing field (balances, history, pending, stealth derivation are all
+ * keyed on it), so a non-empty string publicKey is the acceptance gate; anything else falls
+ * back to onboarding instead of crashing.
+ */
+export function isValidKeypairShape(value) {
+    return !!value && typeof value === 'object' && typeof value.publicKey === 'string' && value.publicKey.length > 0;
+}

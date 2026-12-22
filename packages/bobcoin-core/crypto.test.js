@@ -7,7 +7,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import bs58 from 'bs58';
-import { generateMnemonic, deriveKeypair, generateKeypair } from './crypto.js';
+import { generateMnemonic, deriveKeypair, generateKeypair, isValidKeypairShape } from './crypto.js';
 
 test('generateMnemonic returns 12 NATO words', () => {
     const m = generateMnemonic();
@@ -46,6 +46,17 @@ test('generateKeypair returns a usable mnemonic-backed keypair', async () => {
     assert.equal(kp.derivationPath, "m/44'/1337'/0'");
     assert.equal(kp.mnemonic.split(' ').length, 12);
     assert.equal(bs58.decode(kp.publicKey).length, 32);
+});
+
+test('isValidKeypairShape accepts derived keypairs, rejects empty/legacy shapes', async () => {
+    const kp = await deriveKeypair('alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima', 0);
+    assert.equal(isValidKeypairShape(kp), true);
+    assert.equal(isValidKeypairShape({}), false); // empty object: truthy but has no publicKey
+    assert.equal(isValidKeypairShape(null), false);
+    assert.equal(isValidKeypairShape(undefined), false);
+    assert.equal(isValidKeypairShape({ address: 'legacy-addr-no-pubkey' }), false);
+    assert.equal(isValidKeypairShape({ publicKey: '' }), false);
+    assert.equal(isValidKeypairShape({ publicKey: 42 }), false);
 });
 
 // GOLDEN VECTOR — locks the exact derivation so a change that breaks cross-runtime parity
