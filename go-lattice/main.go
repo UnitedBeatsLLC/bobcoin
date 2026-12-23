@@ -107,7 +107,7 @@ func main() {
 
 	http.HandleFunc("/status", handleStatus)
 	http.HandleFunc("/process", handleProcess)
-	// http.HandleFunc("/simulate", handleSimulate) // Not implemented in this version
+	http.HandleFunc("/simulate", handleSimulate)
 	http.HandleFunc("/balance/", handleBalance)
 	http.HandleFunc("/frontier", handleFrontiers)
 	http.HandleFunc("/frontier/", handleFrontier)

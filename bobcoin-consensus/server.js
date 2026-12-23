@@ -180,6 +180,41 @@ app.post('/process', (req, res) => {
     }
 });
 
+// Dry-run a block for the Transaction Guardian (read-only, no state mutation)
+app.post('/simulate', (req, res) => {
+    try {
+        const blockData = req.body.block;
+        if (!blockData) return res.status(400).json({ status: 'INVALID', currentBalance: 0, projectedBalance: 0, error: 'Block data required' });
+        const block = new Block({
+            type: blockData.type,
+            account: blockData.account,
+            previous: blockData.previous,
+            balance: blockData.balance,
+            link: blockData.link,
+            spora: blockData.spora,
+            payload: blockData.payload,
+            height: blockData.height,
+            staked_balance: blockData.staked_balance
+        });
+        block.timestamp = blockData.timestamp;
+        block.hash = blockData.hash;
+        block.signature = blockData.signature;
+        // Preserve alternate ZK proof spellings that live outside the constructor.
+        if (blockData.zk_proof !== undefined) block.zk_proof = blockData.zk_proof;
+        if (blockData.zkProof !== undefined) block.zkProof = blockData.zkProof;
+        if (blockData.ZKProof !== undefined) block.ZKProof = blockData.ZKProof;
+        const currentBalance = lattice.getBalance(block.account, block.timestamp || Date.now());
+        try {
+            const result = lattice.simulateBlock(block);
+            return res.json(result);
+        } catch (e) {
+            return res.json({ status: 'INVALID', currentBalance, projectedBalance: block.balance, error: e.message });
+        }
+    } catch (e) {
+        return res.status(400).json({ status: 'INVALID', currentBalance: 0, projectedBalance: 0, error: e.message });
+    }
+});
+
 // Get pending transactions for an account
 app.get('/pending/:account', (req, res) => {
     const account = req.params.account;

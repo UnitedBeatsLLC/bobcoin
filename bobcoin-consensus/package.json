@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node test_replay_semantics.js && node test_scenario_assembler.js"
+    "test": "node test_replay_semantics.js && node test_scenario_assembler.js && node test_simulate.js"
   },
   "keywords": [],
   "author": "",

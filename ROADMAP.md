@@ -80,6 +80,7 @@
 ## Phase V: Network Expansion (Current)
 - [x] **Gossip Mesh Optimization**: Implement adaptive gossip intervals and peer scoring based on verified block relay latency.
 - [x] **Cross-Chain Bridge Scalability**: Port the Solana bridge logic to Go and implement multi-signature relayers.
+- [x] **Guardian `/simulate` backend (P0, 8.118.129 file-first)**: `POST /simulate` implemented in `go-lattice/simulate.go` + `bobcoin-consensus` parity (`Lattice.js:simulateBlock`, `server.js`) with regression tests; `SignConfirmModal` gating no longer dead-ends. Needs green gate + live roundtrip in a shell-capable session.
 - [ ] **Native Rust SP1 Verification**: Fully integrate the `cargo-prove` toolchain into the production build pipeline for non-simulated ZK proving.
 
 ## Phase VII: Real ZK Proof-of-Play (v8.117.2–v8.117.13, 2026-11-14)

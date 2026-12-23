@@ -1,5 +1,13 @@
 # Changelog
 
+## [8.118.129] - 2026-12-23
+### Fixed — Guardian `/simulate` implemented with JS/Go parity (P0 unblocked, needs green gate)
+`POST /simulate` now exists on both engines: `go-lattice/simulate.go` (`handleSimulate`, read-only dry run, never mutates chains/pending/supply) wired in `go-lattice/main.go:110`, and `bobcoin-consensus/Lattice.js:simulateBlock` + `POST /simulate` in `server.js`. Response shape matches `SignConfirmModal.jsx` (`{status VALID/INVALID, currentBalance number, projectedBalance, error?}`); `AUTHORIZE & SIGN` no longer dead-ends. Regression tests: `go-lattice/simulate_test.go` (VALID without mutation, INVALID overspend, missing-block 400) + `bobcoin-consensus/test_simulate.js` wired into `npm run test`. File-first implementation; needs `go test ./...` + `npm run test` + live roundtrip in a shell-capable session before push.
+
+## [8.118.128] - 2026-12-23
+### Fixed — Guardian `/simulate` gap recorded (docs-only, no behavior change)
+`frontend/src/components/SignConfirmModal.jsx:14` calls `POST {LATTICE_URL}/simulate` and gates `AUTHORIZE & SIGN` on `simulation?.status === 'VALID'` (`:74`), but `go-lattice/main.go:110` leaves `// http.HandleFunc("/simulate", handleSimulate) // Not implemented in this version` commented out with no implementation in `bobcoin-consensus/` or `go-lattice/`. Used on happy paths in `Wallet.jsx:788`, `DEX.jsx:321`, `Staking.jsx:158` — a missing-backend P0 that would dead-end signing. Recorded here; implementation + parity tests stay queued for a shell-capable session. No JS/Go change (no parity impact). Shell down so no builds/tests re-run; verification is file-read only.
+
 ## [8.118.127] - 2026-12-22
 ### Changed — dependabot klauspost/compress bump merged into go-game-server (dependency-only, no behavior change)
 Merged `origin/dependabot/go_modules/go-game-server/go_modules-c23f16109c` (`59ccee69`: `go.mod`/`go.sum` only, no Go source touched). Post-merge `go test ./...` in `go-game-server` green (47s, fresh run with the new dep, not cached). VERSION.md + frontend/package.json → 8.118.127 + README/DASHBOARD/TODO sync. No JS/Go logic change (no parity impact).

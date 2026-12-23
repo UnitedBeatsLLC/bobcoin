@@ -398,4 +398,169 @@ export class Lattice {
         this.updateStateHash(block);
         return true;
     }
+
+    /**
+     * Read-only dry run of processBlock for the Transaction Guardian.
+     * Mirrors go-lattice/simulate.go: no chain, pending, proposal, supply,
+     * or trust mutation. Returns { status, currentBalance, projectedBalance }
+     * or throws on the first rejection (server maps it to INVALID + error).
+     */
+    simulateBlock(input) {
+        const block = input && input.hash ? input : new Block(input);
+        const account = block.account;
+        const frontier = this.getFrontier(account);
+        if (block.timestamp == null || block.timestamp === 0) block.timestamp = Date.now();
+        if (frontier) {
+            if ((block.height === 0 || block.height == null) && block.type !== 'open') block.height = frontier.height + 1;
+            if ((block.staked_balance === 0 || block.staked_balance == null) && block.type !== 'stake_lock' && block.type !== 'stake_unlock') block.staked_balance = frontier.staked_balance || 0;
+        }
+        let current = frontier ? this.applyDemurrage(frontier.balance, frontier.timestamp, block.timestamp) : 0;
+
+        if (!block.verifySignature()) throw new Error("Invalid signature");
+        const isGenesis = block.type === 'open' && block.link === 'SYSTEM_GENESIS' && Object.keys(this.chains).length === 0;
+        if (block.type === 'receive' && block.link === 'SYSTEM_MINT') {
+            if (!block.zk_proof && !block.zkProof && !block.ZKProof) {
+                const zp = block.zk_proof ?? block.zkProof ?? block.ZKProof ?? "";
+                if (!zp) throw new Error("missing SP1 zero-knowledge proof for minting");
+            }
+            const zp = block.zk_proof ?? block.zkProof ?? block.ZKProof ?? block.payload?.zkProof ?? "";
+            if (zp && zp.length !== 64) throw new Error("invalid SP1 zero-knowledge proof format (expected 64-char hash)");
+        }
+        if (!isGenesis) {
+            const spora = block.spora;
+            if (!spora || !spora.infoHash || !spora.chunkHash) throw new Error("missing or invalid SPoRA proof. Must seed Bobtorrent to mine");
+            const baseHash = block.previous || crypto.createHash('sha256').update(block.account).digest('hex');
+            const expectedChallenge = parseInt(baseHash.substr(0, 8), 16);
+            if (spora.challenge !== expectedChallenge) throw new Error("Invalid SPoRA challenge");
+        }
+        if (block.type === 'open') {
+            if (frontier) throw new Error("Already open");
+            if (block.previous !== null || block.height !== 0) throw new Error("Invalid open");
+        } else {
+            if (!frontier || block.previous !== frontier.hash || (block.height !== frontier.height + 1 && block.height !== frontier.height && block.height !== frontier.height + 2)) throw new Error("Invalid link");
+        }
+        const epsilon = 0.001;
+        if (block.type !== 'stake_lock' && block.type !== 'stake_unlock' && block.type !== 'open') {
+            const currentStaked = frontier ? (frontier.staked_balance || 0) : 0;
+            if (Math.abs((block.staked_balance || 0) - currentStaked) > epsilon) throw new Error("Staked bal invariant");
+        }
+        const prevBalance = current;
+        const payload = block.payload || {};
+        const fail = (msg) => { throw new Error(msg); };
+        switch (block.type) {
+            case 'send':
+                if (block.balance > prevBalance + epsilon) fail("Insufficient bal");
+                break;
+            case 'receive':
+            case 'open':
+                if (!isGenesis) {
+                    const pendingTx = (this.pending[account] || []).find(p => p.hash === block.link);
+                    if (!pendingTx || Math.abs(block.balance - (prevBalance + pendingTx.amount)) > epsilon) fail("Invalid receive");
+                }
+                break;
+            case 'proposal': {
+                const fee = this.proposalFee * this.getFeeMultiplier(account);
+                if (Math.abs(block.balance - (prevBalance - fee)) > epsilon) fail("Invalid prop fee");
+                if (!payload.title || !payload.endTime) fail("invalid proposal payload");
+                break;
+            }
+            case 'vote':
+                if (Math.abs(block.balance - prevBalance) > epsilon) fail("Vote must not change balance.");
+                if (!payload.vote) fail("invalid vote payload");
+                break;
+            case 'market_bid':
+                if (block.balance > prevBalance + epsilon) fail("Market bid balance error");
+                if (!payload.magnet) fail("invalid market bid payload");
+                break;
+            case 'accept_bid': {
+                const bid = this.marketBids[block.link];
+                if (!bid || bid.status !== 'OPEN') fail("Invalid bid");
+                if (Math.abs(block.balance - (prevBalance + bid.amount)) > epsilon) fail("Invalid accept balance");
+                break;
+            }
+            case 'achievement_unlock':
+                if (Math.abs(block.balance - prevBalance) > epsilon) fail("achievement unlock cannot change balance");
+                break;
+            case 'swap_lock':
+                if (!(prevBalance - block.balance > 0)) fail("swap lock must decrease balance");
+                if (!payload.secretHash || !payload.recipient) fail("invalid swap_lock payload");
+                break;
+            case 'swap_claim': {
+                const swap = this.swaps[payload.secretHash];
+                if (!swap || swap.status !== 'LOCKED' || block.timestamp > swap.expiry || crypto.createHash('sha256').update(payload.secret || '').digest('hex') !== payload.secretHash) fail("Invalid claim");
+                if (Math.abs(block.balance - (prevBalance + swap.amount)) > epsilon) fail("Invalid claim balance");
+                break;
+            }
+            case 'mint_nft': {
+                const fee = this.nftMintFee * this.getFeeMultiplier(account);
+                if (Math.abs(block.balance - (prevBalance - fee)) > epsilon) fail("NFT mint fee mismatch");
+                if (!payload.name || !payload.magnet) fail("invalid NFT metadata");
+                break;
+            }
+            case 'transfer_nft': {
+                if (Math.abs(block.balance - (prevBalance - 1)) > epsilon) fail("NFT transfer costs 1 BOB fee");
+                const nft = this.nfts[block.link];
+                if (!nft || nft.owner !== account) fail("Invalid NFT");
+                if (!payload.recipient) fail("recipient required for NFT transfer");
+                break;
+            }
+            case 'data_anchor':
+                if (!(prevBalance - block.balance > 0)) fail("data anchor must pay storage fee");
+                if (!payload.magnet || !payload.name) fail("invalid data anchor metadata");
+                break;
+            case 'publish_manifest':
+                if (Math.abs(block.balance - prevBalance) > epsilon) fail("publish_manifest cannot change balance");
+                if (!payload.manifestId || !payload.locator || !payload.manifestUrl) fail("invalid publish_manifest payload");
+                break;
+            case 'multisig_create':
+                if (Math.abs(block.balance - (prevBalance - 100)) > epsilon) fail("Multisig creation costs 100 BOB");
+                if (!payload.participants || payload.threshold == null) fail("invalid multisig parameters");
+                break;
+            case 'multisig_propose':
+            case 'multisig_approve': {
+                if (Math.abs(block.balance - prevBalance) > epsilon) fail(block.type + " cannot change balance");
+                const vault = this.multisigs[payload.vault];
+                if (!vault) fail("Vault not found");
+                if (!vault.participants.includes(account)) fail("Not a vault participant");
+                if (block.type === 'multisig_approve' && !vault.pendingProposals[payload.proposalID]) fail("Proposal not found");
+                break;
+            }
+            case 'stake_lock': {
+                const amount = prevBalance - block.balance;
+                if (!(amount > 0)) fail("stake lock must decrease liquid balance");
+                if (Math.abs((block.staked_balance || 0) - ((frontier.staked_balance || 0) + amount)) > epsilon) fail("Invalid staked bal");
+                break;
+            }
+            case 'stake_unlock': {
+                const amount = (frontier.staked_balance || 0) - (block.staked_balance || 0);
+                if (!(amount > 0)) fail("stake unlock must decrease staked balance");
+                const elapsed = block.timestamp - frontier.timestamp;
+                const reward = (frontier.staked_balance || 0) * this.getStakingRewardRate() * elapsed * (this.getTrustScore(account) / 100.0);
+                if (Math.abs(block.balance - (prevBalance + amount + reward)) > epsilon) fail("Invalid unlock balance");
+                break;
+            }
+            case 'amm_swap': {
+                if (!payload.pair || payload.amountIn == null) fail("invalid amm swap payload");
+                if (!this.pools[payload.pair]) fail("Pool not found");
+                if (Math.abs(block.balance - (prevBalance - payload.amountIn)) > epsilon) fail("Swap must deduct " + payload.amountIn + " BOB");
+                break;
+            }
+            case 'amm_add_liquidity': {
+                if (!payload.pair || payload.amountA == null || payload.amountB == null) fail("invalid add liquidity payload");
+                if (!this.pools[payload.pair]) fail("Pool not found");
+                if (Math.abs(block.balance - (prevBalance - payload.amountA)) > epsilon) fail("Add Liq must deduct " + payload.amountA + " BOB");
+                break;
+            }
+            case 'amm_remove_liquidity': {
+                const pool = this.pools[payload.pair];
+                if (!pool) fail("Pool not found");
+                const expectedA = (payload.shares * pool.reserveA) / pool.totalShares;
+                if (Math.abs(block.balance - (prevBalance + expectedA)) > epsilon) fail("Remove Liq must credit " + expectedA + " BOB");
+                break;
+            }
+            default:
+                break;
+        }
+        return { status: 'VALID', currentBalance: current, projectedBalance: block.balance };
+    }
 }
