@@ -1,5 +1,9 @@
 # Changelog
 
+## [8.118.127] - 2026-12-22
+### Changed — dependabot klauspost/compress bump merged into go-game-server (dependency-only, no behavior change)
+Merged `origin/dependabot/go_modules/go-game-server/go_modules-c23f16109c` (`59ccee69`: `go.mod`/`go.sum` only, no Go source touched). Post-merge `go test ./...` in `go-game-server` green (47s, fresh run with the new dep, not cached). VERSION.md + frontend/package.json → 8.118.127 + README/DASHBOARD/TODO sync. No JS/Go logic change (no parity impact).
+
 ## [8.118.126] - 2026-12-22
 ### Fixed — white-label docs-drift: stale inner next-pointer (docs-only, no behavior change)
 `TODO.md` white-label line's inner note still read `next: dashboard consolidation` although the TODO consolidation item records COMPLETE since 8.118.76 (all 8 tabs pure, zero duplications remain). Now points at the consolidation item. Same drift class as the 8.118.107/8.118.109 close-outs. No JS/Go logic change (no parity impact); no new buttons (tooltip gate unaffected). Shell down so no builds/tests re-run; verification is file-read only. Needs green gate + push in a shell-capable session.
