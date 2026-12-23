@@ -37,10 +37,10 @@ The `research/` directory contains pinned references to external projects releva
 
 | Module | Version | Tech Stack | Status |
 | :--- | :--- | :--- | :--- |
-| **Bobcoin UI** | `8.118.122` | React, Vite, CSS | Active |
-| **Go Lattice** | `8.118.122` | Go, SQLite | Active / Canonical consensus |
-| **Go Game Server** | `8.118.122` | Go, SQLite | Active / Canonical oracle |
-| **Go Supernode** | `8.118.122` | Go, WebTorrent bridge | Active / Canonical seeder |
-| **Go Casino** | `8.118.122` | Go | Active daemon |
-| **Go FHE** | `8.118.122` | Go, lattigo BGV | Active blind-scoring oracle |
-| **ZK Service** | `8.118.122` | Rust, SP1 | Execution + WSL verify/prove path |
+| **Bobcoin UI** | `8.118.126` | React, Vite, CSS | Active |
+| **Go Lattice** | `8.118.126` | Go, SQLite | Active / Canonical consensus |
+| **Go Game Server** | `8.118.126` | Go, SQLite | Active / Canonical oracle |
+| **Go Supernode** | `8.118.126` | Go, WebTorrent bridge | Active / Canonical seeder |
+| **Go Casino** | `8.118.126` | Go | Active daemon |
+| **Go FHE** | `8.118.126` | Go, lattigo BGV | Active blind-scoring oracle |
+| **ZK Service** | `8.118.126` | Rust, SP1 | Execution + WSL verify/prove path |

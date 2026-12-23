@@ -25,9 +25,9 @@ repo should be treated as a financial instrument or used to store value.
 The tree is a bot-assisted working workspace (session markers, build reports,
 per-assistant instruction files included) where several architectural attempts
 sit side by side — the Go and Rust variants of the same components are
-alternatives, not a stack. Version numbers in commit messages (v8.118.x per CHANGELOG 2026-12-21;
-VERSION.md reads 8.118.122, frontend/package.json 8.118.122 — verified by file read
-2026-12-21) reflect the author's internal release cadence, not a shipped
+alternatives, not a stack. Version numbers in commit messages (v8.118.x per CHANGELOG 2026-12-22;
+VERSION.md reads 8.118.126, frontend/package.json 8.118.126 — verified by file read
+2026-12-22) reflect the author's internal release cadence, not a shipped
 product.
 
 Part of Robert Pelloni's bob\* ecosystem (bob's game, bobzilla, …). Concept

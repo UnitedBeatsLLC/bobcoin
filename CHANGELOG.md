@@ -1,5 +1,17 @@
 # Changelog
 
+## [8.118.126] - 2026-12-22
+### Fixed — white-label docs-drift: stale inner next-pointer (docs-only, no behavior change)
+`TODO.md` white-label line's inner note still read `next: dashboard consolidation` although the TODO consolidation item records COMPLETE since 8.118.76 (all 8 tabs pure, zero duplications remain). Now points at the consolidation item. Same drift class as the 8.118.107/8.118.109 close-outs. No JS/Go logic change (no parity impact); no new buttons (tooltip gate unaffected). Shell down so no builds/tests re-run; verification is file-read only. Needs green gate + push in a shell-capable session.
+
+## [8.118.125] - 2026-12-22
+### Fixed — version-sync drift: README + DASHBOARD module table (docs-only, no behavior change)
+`README.md:28-29` still read `8.118.123` after the 8.118.124 bump (VERSION.md + frontend/package.json already `8.118.124`); `DASHBOARD.md:40-46` module table still read `8.118.122` (stale since 8.118.122). Now README reads `8.118.125` / CHANGELOG `2026-12-22` and the module table reads `8.118.125`; VERSION.md + frontend/package.json → 8.118.125. No JS/Go logic change (no parity impact). Shell down so no builds/tests re-run; verification is file-read only. Needs green gate + push in a shell-capable session.
+
+## [8.118.124] - 2026-12-22
+### Fixed — README version-sync drift (docs-only, no behavior change)
+`README.md:28-29` still synced to `8.118.122` / CHANGELOG `2026-12-21` after the `8.118.123` QA release (VERSION.md + frontend/package.json already `8.118.123`, CHANGELOG already carries the `2026-12-22` entry). Now synced to `8.118.123` / `2026-12-22`, verified by file read. No JS/Go logic change (no parity impact). Shell down so no builds/tests re-run; verification is file-read only.
+
 ## [8.118.123] - 2026-12-22
 ### Fixed — dual-agent E2E QA defects: wallet crash, FHE CORS, font + icon 404s (verified live)
 First exhaustive CDP-driven audit this cycle (isolated QA stack on alt ports `4002`/`3002`/`8081`/`8001`/`4010`/`4173`, BelowNormal, QA state deleted after; foreign `:4001`/`:3001` occupants never touched). All 17 routes render at their own paths in advanced mode with zero console errors, zero failed backend requests, and zero untitled buttons (tooltip gate holds, incl. mobile viewports) after these fixes:
