@@ -1,0 +1,141 @@
+/* Results / Evaluation screen (PARITY.md §2.4) — dark cyber/OS aesthetic to match the app. */
+
+.rs-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 3rem;
+    color: #e0e0e0;
+}
+
+/* Outcome banner — result stated first, big and unambiguous. */
+.rs-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.5rem 2rem;
+    border: 1px solid #222;
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+    background: #0a0a0a;
+}
+.rs-cleared { border-left: 5px solid #00e5ff; }
+.rs-failed { border-left: 5px solid #f44336; }
+.rs-banner-title {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    font-family: monospace;
+}
+.rs-cleared .rs-banner-title { color: #00e5ff; text-shadow: 0 0 18px rgba(0,229,255,0.5); }
+.rs-failed .rs-banner-title { color: #f44336; text-shadow: 0 0 18px rgba(244,67,54,0.5); }
+.rs-banner-song { color: #888; font-size: 0.95rem; letter-spacing: 0.05em; }
+
+/* Card grid. */
+.rs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+}
+.rs-card {
+    background: #0d0d0d;
+    border: 1px solid #1e1e1e;
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+}
+.rs-card-title {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    color: #666;
+    margin-bottom: 1rem;
+    font-family: monospace;
+}
+
+/* Summary. */
+.rs-summary { display: flex; flex-direction: column; gap: 0.4rem; }
+.rs-grade {
+    font-size: 4.5rem;
+    font-weight: 900;
+    line-height: 1;
+    font-family: monospace;
+    text-shadow: 0 0 24px rgba(0,229,255,0.4);
+}
+.rs-score { font-size: 2rem; font-weight: 700; color: #fff; font-family: monospace; }
+.rs-score-pct { color: #7c4dff; font-size: 1.1rem; margin-bottom: 0.75rem; }
+.rs-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.35rem 0;
+    border-top: 1px solid #1a1a1a;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+}
+.rs-stat-row span { color: #777; }
+.rs-stat-row strong { color: #fff; font-family: monospace; font-size: 1.05rem; }
+
+/* Personal-best delta. */
+.rs-pb {
+    margin-top: 0.9rem;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid #1e1e1e;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.rs-pb-record { border-color: #ffd700; background: rgba(255,215,0,0.06); }
+.rs-pb-tag { color: #ffd700; font-weight: 700; letter-spacing: 0.12em; font-size: 0.95rem; }
+.rs-pb-prev { color: #888; font-size: 0.85rem; font-family: monospace; }
+
+/* Judgment tally. */
+.rs-tally-row {
+    display: grid;
+    grid-template-columns: 90px 1fr 48px;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.32rem 0;
+}
+.rs-tally-label { font-family: monospace; font-size: 0.82rem; letter-spacing: 0.08em; }
+.rs-tally-bar { height: 12px; background: #161616; border-radius: 3px; overflow: hidden; }
+.rs-tally-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease; }
+.rs-tally-count { text-align: right; color: #ccc; font-family: monospace; }
+
+/* Effort. */
+.rs-effort .rs-stat-row:first-of-type { border-top: none; }
+
+/* Deep-analysis graph (advanced feature). */
+.rs-graph-plot {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 120px;
+    padding: 0.5rem 0;
+}
+.rs-graph-bar {
+    flex: 1;
+    min-height: 4px;
+    background: linear-gradient(180deg, #00e5ff, #7c4dff);
+    border-radius: 2px 2px 0 0;
+}
+.rs-graph-note { color: #666; font-size: 0.75rem; margin-top: 0.5rem; }
+
+/* Action buttons. */
+.rs-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+.rs-btn { min-width: 180px; padding: 0.9rem 1.5rem; }
+.rs-btn-disabled, .rs-btn-disabled:hover {
+    opacity: 0.45;
+    cursor: not-allowed;
+    border-color: #2a2a2a;
+    color: #666;
+}
+
+@media (max-width: 640px) {
+    .rs-banner-title { font-size: 1.8rem; }
+    .rs-grade { font-size: 3.2rem; }
+}

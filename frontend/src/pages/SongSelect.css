@@ -1,0 +1,373 @@
+/* Song Select — category-archetype layout (see PARITY.md §2.2).
+   Matches the bobmania cyber theme tokens from index.css. */
+
+.song-select {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 1rem;
+    padding: 1.25rem;
+    min-height: calc(100vh - 80px);
+}
+
+/* ---- Toolbar: search + sort + filter ---- */
+.ss-toolbar {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid #1a2a33;
+    border-radius: 4px;
+}
+
+.ss-toolbar .cyber-input {
+    flex: 1 1 180px;
+    min-width: 140px;
+}
+
+.ss-select {
+    background: #111;
+    color: #fff;
+    border: 1px solid #333;
+    padding: 10px;
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ss-select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+.ss-count {
+    color: #888;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    margin-left: auto;
+}
+
+/* ---- Group / folder bar ---- */
+.ss-groups {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.ss-group-tab {
+    background: transparent;
+    color: #888;
+    border: 1px solid #333;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+    font-family: inherit;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s ease;
+}
+
+.ss-group-tab:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.ss-group-tab.active {
+    color: #000;
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+/* ---- Left info panel (banner, song info, difficulty, radar, best) ---- */
+.ss-info {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #1a2a33;
+    border-radius: 4px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    align-self: start;
+    position: sticky;
+    top: 90px;
+}
+
+.ss-banner {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    border: 1px solid #223;
+    display: flex;
+    align-items: flex-end;
+    padding: 0.75rem;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+}
+
+.ss-banner-title {
+    font-size: 1.35rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.ss-banner-artist {
+    color: var(--primary-color);
+    letter-spacing: 1px;
+}
+
+.ss-meta-row {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #1a2a33;
+    padding-bottom: 0.35rem;
+}
+
+.ss-meta-row strong {
+    color: var(--primary-color);
+}
+
+/* Difficulty selector */
+.ss-diff-title {
+    color: #888;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ss-diff-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.ss-diff {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0d1218;
+    border: 1px solid #223;
+    border-radius: 3px;
+    padding: 0.45rem 0.7rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.ss-diff:hover {
+    border-color: var(--primary-color);
+}
+
+.ss-diff.active {
+    border-color: var(--secondary-color);
+    background: rgba(255, 0, 85, 0.12);
+}
+
+.ss-diff-name {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+}
+
+.ss-diff-meter {
+    color: var(--primary-color);
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Clear-lamp badge */
+.ss-clear-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border: 1px solid currentColor;
+}
+
+.ss-clear-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
+}
+
+/* Groove radar */
+.ss-radar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.ss-radar-row {
+    display: grid;
+    grid-template-columns: 70px 1fr 32px;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #888;
+}
+
+.ss-radar-bar {
+    height: 7px;
+    background: #12181f;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.ss-radar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+}
+
+.ss-radar-val {
+    color: var(--primary-color);
+    text-align: right;
+}
+
+/* Personal best block */
+.ss-best {
+    background: #0d1218;
+    border: 1px solid #223;
+    border-radius: 4px;
+    padding: 0.65rem 0.85rem;
+}
+
+.ss-best-label {
+    color: #888;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ss-best-score {
+    font-size: 1.5rem;
+    color: #fff;
+    font-weight: bold;
+}
+
+.ss-best-grade {
+    color: var(--secondary-color);
+    font-size: 1.1rem;
+    margin-left: 0.5rem;
+}
+
+.ss-play {
+    width: 100%;
+    padding: 0.9rem;
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+}
+
+/* ---- Right: song browser (wheel/grid of jackets) ---- */
+.ss-browser {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid #1a2a33;
+    border-radius: 4px;
+    padding: 1rem;
+    overflow-y: auto;
+    max-height: calc(100vh - 160px);
+}
+
+.ss-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.9rem;
+}
+
+.ss-card {
+    background: #0d1218;
+    border: 1px solid #223;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+}
+
+.ss-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-color);
+}
+
+.ss-card.selected {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 16px rgba(255, 0, 85, 0.4);
+}
+
+.ss-card-jacket {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+.ss-card-body {
+    padding: 0.5rem 0.6rem;
+}
+
+.ss-card-title {
+    color: #fff;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ss-card-artist {
+    color: #888;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ss-card-clear {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 6px currentColor;
+}
+
+.ss-card-meter {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: rgba(0, 0, 0, 0.7);
+    color: var(--primary-color);
+    font-size: 0.7rem;
+    padding: 1px 6px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+}
+
+.ss-empty {
+    color: #666;
+    text-align: center;
+    padding: 3rem 1rem;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 900px) {
+    .song-select {
+        grid-template-columns: 1fr;
+    }
+    .ss-info {
+        position: static;
+    }
+}
