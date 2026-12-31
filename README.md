@@ -1,3 +1,7 @@
+> **DEFINITION LOCK (Robert, Nov 12, 2026 — pasted verbatim per the Dec 16, 2026 split map, R12; split ruled Dec 30–31, 2026):**
+> **BobCoin is a pure meme/fun token — no ownership claim, no investment promise, no token minted.**
+> This repo is the SILLY side of the Dec 2026 split: the dance game, its proof-of-play, game server, lattice credits, and arcade wallet — an experiment/toy, honestly labelled. The serious privacy research line lives in a separate project under its own codename and makes no claims here.
+
 # bobcoin — "replace money with dancing"
 
 **What bobcoin is, in Robert Pelloni's canonical definition (Nov 12, 2026): a meme token.** Pure meme/fun: a coin earned through *play* — specifically dancing (rhythm-game play) — instead of mining or purchase. No ownership claim, no investment promise, and **no token has been minted**. Nothing in this repository is a financial instrument, and no real funds have ever touched this project.
