@@ -1,8 +1,13 @@
 {
   "type": "module",
+  "workspaces": [
+    "frontend",
+    "packages/*"
+  ],
   "scripts": {
     "parity:matrix": "node testing/render-parity-matrix.mjs",
-    "parity:handoff": "node scripts/generate-handoff.mjs"
+    "parity:handoff": "node scripts/generate-handoff.mjs",
+    "build:frontend": "npm run build -w bobcoin-frontend"
   },
   "dependencies": {
     "node-fetch": "^3.3.2",

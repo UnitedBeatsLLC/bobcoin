@@ -1,0 +1,34 @@
+/* Play surface — layout for the /play dance-loop page (Dec 31, 2026 wiring). */
+.pl-wrap {
+    padding: 1.5rem;
+    color: var(--primary-color, #0ff);
+    font-family: monospace;
+}
+
+.pl-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 5rem; /* RhythmGame's matchmaking panel floats above the stage */
+    flex-wrap: wrap;
+}
+
+.pl-song .pl-title {
+    display: block;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+}
+
+.pl-song .pl-meta {
+    display: block;
+    opacity: 0.75;
+    margin-top: 0.25rem;
+}
+
+.pl-hud {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    font-size: 1rem;
+}

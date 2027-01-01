@@ -1,4 +1,5 @@
-import { useNavigate } from 'react-router-dom';
+import { useMemo } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { FeatureSwitch } from '../components/FeatureSwitch.jsx';
 import {
     JUDGMENT_TIERS,
@@ -27,7 +28,19 @@ const TIER_COLORS = {
 
 export function Results() {
     const navigate = useNavigate();
-    const r = SAMPLE_RESULT;
+    const location = useLocation();
+    // Live data first (Dec 31, 2026 wiring): a finished /play run hands its
+    // result over via router state, mirrored in sessionStorage so a refresh
+    // keeps it. SAMPLE_RESULT remains only as the standalone fallback so the
+    // archetype stays exercisable without a run.
+    const r = useMemo(() => {
+        if (location.state?.result) return location.state.result;
+        try {
+            const stored = sessionStorage.getItem('bobcoin.lastResult');
+            if (stored) return JSON.parse(stored);
+        } catch { /* storage unavailable — fall through to the sample */ }
+        return SAMPLE_RESULT;
+    }, [location.state]);
 
     const percent = scorePercent(r);
     const grade = gradeFor(percent);
@@ -144,9 +157,10 @@ export function Results() {
                 </button>
                 <button
                     type="button"
-                    className="cyber-button rs-btn rs-btn-disabled"
-                    disabled
-                    title="Replay launches with the Gameplay HUD (next on the roadmap)."
+                    className="cyber-button rs-btn"
+                    disabled={!r.songId}
+                    title={r.songId ? 'Play this song again.' : 'Replay needs a live run — finish a song from Song Select first.'}
+                    onClick={() => r.songId && navigate(`/play?song=${encodeURIComponent(r.songId)}&difficulty=${encodeURIComponent(r.difficulty || '')}`)}
                 >
                     RETRY
                 </button>

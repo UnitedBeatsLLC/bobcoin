@@ -21,6 +21,9 @@ const DEX = lazy(() => import('./pages/DEX').then(module => ({ default: module.D
 const Vault = lazy(() => import('./pages/Vault').then(module => ({ default: module.Vault })));
 const MultiSig = lazy(() => import('./pages/MultiSig').then(module => ({ default: module.MultiSig })));
 const Manual = lazy(() => import('./pages/Manual').then(module => ({ default: module.Manual })));
+const SongSelect = lazy(() => import('./pages/SongSelect').then(module => ({ default: module.SongSelect })));
+const Play = lazy(() => import('./pages/Play').then(module => ({ default: module.Play })));
+const Results = lazy(() => import('./pages/Results').then(module => ({ default: module.Results })));
 
 function RouteFallback() {
   return (
@@ -55,6 +58,9 @@ function App() {
               <Route path="vault" element={<Vault />} />
               <Route path="multisig" element={<MultiSig />} />
               <Route path="manual" element={<Manual />} />
+              <Route path="songs" element={<SongSelect />} />
+              <Route path="play" element={<Play />} />
+              <Route path="results" element={<Results />} />
             </Route>
           </Routes>
         </Suspense>
