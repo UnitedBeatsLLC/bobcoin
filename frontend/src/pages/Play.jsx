@@ -36,7 +36,17 @@ export function Play() {
     const songId = params.get('song') || '';
     const diffParam = params.get('difficulty') || '';
 
-    const song = useMemo(() => loadCatalog().find((s) => s.id === songId) || null, [songId]);
+    // loadCatalog() is async (returns a Promise — SongSelect consumes it with
+    // .then). Load in an effect; `song` stays undefined while loading and
+    // becomes null when the id is unknown.
+    const [song, setSong] = useState(undefined);
+    useEffect(() => {
+        let live = true;
+        loadCatalog().then((catalog) => {
+            if (live) setSong(catalog.find((s) => s.id === songId) || null);
+        });
+        return () => { live = false; };
+    }, [songId]);
     const difficultyName = useMemo(() => {
         if (!song) return '';
         const avail = difficultiesOf(song);
@@ -133,6 +143,14 @@ export function Play() {
             s.judged += 1; s.earned += POINTS[ev.result] ?? 0;
         }
     }, [markStarted, lengthSec]);
+
+    if (song === undefined) {
+        return (
+            <div className="pl-wrap">
+                <h2>LOADING CATALOG...</h2>
+            </div>
+        );
+    }
 
     if (!song) {
         return (
