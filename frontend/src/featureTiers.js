@@ -32,6 +32,8 @@ export const FEATURES = {
 
     // ---- ADVANCED (Bobcoin-unique/superior — hidden by default) ----
     arcade:        { tier: 'advanced', label: 'Arcade → Mint', route: '/',        competitor: null, desc: 'Gameplay produces ZK proofs that mint tokens ("Play is Work").' },
+    songSelectOrganize: { tier: 'advanced', label: 'Song Select Organize', route: '/songs', competitor: null, desc: 'Grouping/sort/filter organize controls on the Song Select archetype (FeatureSwitch-gated block).' },
+    resultsAnalysis: { tier: 'advanced', label: 'Results Analysis', route: '/results', competitor: null, desc: 'Deep-analysis performance graph on the Results archetype (FeatureSwitch-gated block).' },
     dex:           { tier: 'advanced', label: 'Lattice DEX',   route: '/dex',     competitor: 'Uniswap (extended)',      desc: 'Constant-product AMM, pools, on-chain order flow.' },
     staking:       { tier: 'advanced', label: 'Staking',       route: '/staking', competitor: 'Common staking',          desc: 'Proof-of-Useful-Stake with demurrage-aware yields.' },
     multisig:      { tier: 'advanced', label: 'Multi-Sig',     route: '/multisig',competitor: 'Gnosis Safe',             desc: 'M-of-N sovereign vaults.' },
